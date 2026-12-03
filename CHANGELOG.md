@@ -137,7 +137,7 @@
 
 
 ## Unreleased
-- Dead-code finding (pending Saurav's go-ahead to delete): `ImpactGlobe3D.tsx` and `FloatingParticles.tsx` in `src/components/three/` are exported but imported by nothing; flag for removal rather than silently deleting
+- Dead-code finding (pending Saurav's go-ahead to delete; re-scanned 2026-12-03 across all of `src/`, zero import statements for each file): `ImpactGlobe3D.tsx` and `FloatingParticles.tsx` in `src/components/three/` (the standalone file only — `Classroom3D.tsx` and `ImpactGlobe3D.tsx` each define their own local `FloatingParticles` helper); five of the nine `ui/` primitives — `Badge.tsx`, `Button.tsx`, `CtaSection.tsx`, `PageHero.tsx`, `SectionHeader.tsx` (only `Container`, `ScrollReveal`, `Modal`, and `PlaceholderNotice` are imported); and `svg/Illustrations.tsx` (all six exports — `MercyHandSvg`, `BookSvg`, `ChildrenSvg`, `CommunitySvg`, `HeartHandSvg`, `GraduationSvg` — referenced by nothing). The `ui/` primitives and `Illustrations.tsx` were added 2026-09-19 and never wired into a page. Flag for removal rather than silently deleting
 
 ## 2026-10-22
 - Verified all src files carry file-header JSDoc (none missing), README route table (8 pages) and `@/` alias claim match `tsconfig.json`/`vite.config.ts`, and index.html title (55 chars) meets the SEO title rule — no changes needed beyond today's Unreleased note
