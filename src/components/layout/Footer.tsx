@@ -7,7 +7,7 @@ import { Heart, Mail, Phone, MapPin } from 'lucide-react';
 import { Logo } from '@/components/branding/Logo';
 import { Container } from '@/components/ui/Container';
 import { useLang } from '@/contexts/LanguageContext';
-import { ORG_INFO } from '@/data/organizationData';
+import { ORG_INFO, CONTACT_PHONE_HREF } from '@/data/organizationData';
 
 const LINKS = [
   { label: 'Home', to: '/' },
@@ -33,9 +33,15 @@ export function Footer() {
               <a href={`mailto:${ORG_INFO.contact.email}`} className="flex items-center gap-2 text-sm text-muted hover:text-ink transition-colors">
                 <Mail className="h-4 w-4" /> {ORG_INFO.contact.email}
               </a>
-              <a href={`tel:${ORG_INFO.contact.phone.replace(/\s/g, '')}`} className="flex items-center gap-2 text-sm text-muted hover:text-ink transition-colors">
-                <Phone className="h-4 w-4" /> {ORG_INFO.contact.phone}
-              </a>
+              {CONTACT_PHONE_HREF ? (
+                <a href={CONTACT_PHONE_HREF} className="flex items-center gap-2 text-sm text-muted hover:text-ink transition-colors">
+                  <Phone className="h-4 w-4" /> {ORG_INFO.contact.phone}
+                </a>
+              ) : (
+                <span className="flex items-center gap-2 text-sm text-muted">
+                  <Phone className="h-4 w-4" /> {ORG_INFO.contact.phone}
+                </span>
+              )}
               <a href={`https://maps.google.com/?q=${encodeURIComponent(ORG_INFO.location.fullAddress)}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm text-muted hover:text-ink transition-colors">
                 <MapPin className="h-4 w-4" /> {ORG_INFO.location.town}
               </a>

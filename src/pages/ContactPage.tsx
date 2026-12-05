@@ -7,7 +7,7 @@ import { Mail, Phone, MapPin, Clock, ArrowRight, CheckCircle } from 'lucide-reac
 import { Container } from '@/components/ui/Container';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { useLang } from '@/contexts/LanguageContext';
-import { ORG_INFO } from '@/data/organizationData';
+import { ORG_INFO, CONTACT_PHONE_HREF } from '@/data/organizationData';
 import { Contact3D } from '@/components/three/Contact3D';
 import { PlaceholderNotice } from '@/components/ui/PlaceholderNotice';
 
@@ -15,7 +15,7 @@ export function ContactPage() {
   const { t } = useLang();
   const INFO = [
     { icon: Mail, label: t.contactEmailLabel, value: ORG_INFO.contact.email, href: `mailto:${ORG_INFO.contact.email}` },
-    { icon: Phone, label: t.contactPhoneLabel, value: ORG_INFO.contact.phone, href: `tel:${ORG_INFO.contact.phone.replace(/\s/g, '')}` },
+    { icon: Phone, label: t.contactPhoneLabel, value: ORG_INFO.contact.phone, href: CONTACT_PHONE_HREF },
     { icon: MapPin, label: t.contactLocation, value: ORG_INFO.location.fullAddress, href: `https://maps.google.com/?q=${encodeURIComponent(ORG_INFO.location.fullAddress)}` },
     { icon: Clock, label: 'Program Hours', value: 'Sunday - Thursday, 4:00 PM - 6:00 PM', href: null },
   ];

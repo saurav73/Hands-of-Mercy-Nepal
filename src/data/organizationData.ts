@@ -41,6 +41,16 @@ export const ORG_INFO = {
   ]
 };
 
+/**
+ * `tel:` link for the contact phone number, or null while the official
+ * number is still to be announced — the placeholder text ("Official Contact
+ * Number to be announced") must never become a dial link. When a real
+ * number replaces the placeholder, the link appears automatically.
+ */
+export const CONTACT_PHONE_HREF: string | null = /^\+?[\d\s().-]+$/.test(ORG_INFO.contact.phone)
+  ? `tel:${ORG_INFO.contact.phone.replace(/\s/g, '')}`
+  : null;
+
 export const PROGRAMS_DATA: ProgramItem[] = [
   {
     id: 'free-tuition',
