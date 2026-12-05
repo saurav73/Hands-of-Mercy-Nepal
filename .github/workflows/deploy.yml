@@ -11,8 +11,7 @@ on:
 # no VERCEL_TOKEN secret is configured and no Vercel project is linked to this
 # repo, so every push to main ended in a failed "Deploy Production" run and a
 # failure email. The live site (handofmercy.vercel.app) is deployed separately
-# from the local source in ~/workspace/projects/hands-of-mercy-src via the
-# Vercel CLI, and it is NOT touched by this workflow. If the repo is ever
+# from local source via the Vercel CLI, and it is NOT touched by this workflow. If the repo is ever
 # synced to the live site's code and wired to a Vercel project, the deploy
 # jobs can be restored from git history (see commit "Remove broken deploy
 # jobs from CI").
