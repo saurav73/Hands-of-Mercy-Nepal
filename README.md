@@ -61,9 +61,15 @@ client-side routing works on deep links.
 > `.github/workflows/deploy.yml` for the same warning on the CI side.
 
 CI (`.github/workflows/deploy.yml`) builds and type-checks every push to `main`
-(Node 20, `npm ci`, `tsc --noEmit`, `npm run build`); it has no deploy jobs —
-they were removed 2026-10-24 because no Vercel project is linked to this repo,
-so the workflow never touches the live site.
+and every pull request targeting `main` (Node 20, `npm ci`, `tsc --noEmit`,
+`npm run build`); it has no deploy jobs — they were removed 2026-10-24 because
+no Vercel project is linked to this repo, so the workflow never touches the
+live site.
+
+> **Note on gallery images:** the repo has no `public/` directory — the six
+> image paths in `GALLERY_DATA` (`/image.jpg`, `/image (1).jpg`, …) were never
+> checked in, so the Gallery page's images 404 in this repo's build until
+> real photos are supplied by the deployment source.
 
 ## Project structure
 
