@@ -80,7 +80,7 @@ export function GalleryPage() {
                 <motion.div key={item.id} layout initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.3 }} className="group relative aspect-[4/3] rounded-3xl overflow-hidden bg-line cursor-pointer"
                   onClick={() => setLightbox(i)}>
-                  <img src={item.imageUrl} alt={item.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+                  <img src={item.imageUrl} alt={item.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
                     <h4 className="text-white font-semibold text-sm">{item.title}</h4>
@@ -118,7 +118,7 @@ export function GalleryPage() {
             <button onClick={(e) => { e.stopPropagation(); next(); }} className="absolute right-4 p-3 text-white/60 hover:text-white rounded-full hover:bg-white/10 z-10"><ChevronRight className="h-8 w-8" /></button>
             <motion.div key={lightbox} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}
               className="max-w-4xl max-h-[85vh] w-full mx-8" onClick={(e) => e.stopPropagation()}>
-              <img src={filtered[lightbox].imageUrl} alt={filtered[lightbox].title} className="w-full h-full object-contain rounded-3xl" />
+              <img src={filtered[lightbox].imageUrl} alt={filtered[lightbox].title} className="w-full h-full object-contain rounded-3xl" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
               <div className="mt-4 text-center">
                 <h4 className="text-white font-semibold">{filtered[lightbox].title}</h4>
                 <p className="text-white/50 text-sm mt-1">{filtered[lightbox].caption}</p>
