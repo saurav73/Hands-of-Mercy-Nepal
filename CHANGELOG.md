@@ -1,5 +1,12 @@
 # Changelog — Hand of Mercy Nepal
 
+## 2026-12-07
+- README: the i18n line now records the translation-parity check as verified 2026-12-07 (re-counted today: still 175 keys in each locale, full EN/NE parity, no duplicates)
+- Re-verified: `tsc --noEmit` clean and a full `vite build` succeeds (built in 1m 34s, chunk-size warning only); the `src/` totals are unchanged (39 `.tsx` files, 5 `.ts` modules, 62 `@/` imports); the 9 App.tsx routes are unchanged (8 pages + `*` catch-all inside the shared `PageLayout`); the `components/` breakdown still holds (branding 1, layout 3, svg 1, three 13, ui 9); `package.json` versions still match the README (Vite 6, React 18, TypeScript 5.7, Tailwind 3.4, Framer Motion 12, React Router 7.18); `vite.config.ts` still pins the dev server to port 3000, `vercel.json` still rewrites all routes to `index.html`, and the index.html title is still 54 characters
+- Re-verified: the 46 unused translation keys are unchanged (same set as 2026-12-06), left untouched pending Saurav's call — no rendered copy changed, so nothing to wire
+- Re-verified: the dead-code flag still stands — re-scanned today, the 5 `ui/` primitives, the 6 SVG exports in `svg/Illustrations.tsx`, and the 2 `three/` scenes are still imported by nothing, and `STORIES_DATA` and `FAQS_DATA` are still exported but imported by nothing; nothing deleted, pending Saurav's go-ahead
+- Not re-checked today: the live-site divergence note (handofmercy.vercel.app serves the simplified rewrite, not this repo's 3D build) — the live-page fetch returned no readable text, so the title check was not repeated; the note itself is unchanged
+
 ## 2026-12-06
 - README: the i18n line now records the translation-parity check as verified 2026-12-06 (re-counted today: still 175 keys in each locale, full EN/NE parity, no duplicates)
 - Gallery: grid and lightbox images now hide themselves on load error (`onError`), so the six `GALLERY_DATA` paths that were never checked in degrade to clean tiles with title/caption instead of broken-image icons; real photos are still pending from the deployment source. Verified with `tsc --noEmit` and a full `vite build` (built in 1m 14s, chunk-size warning only)
