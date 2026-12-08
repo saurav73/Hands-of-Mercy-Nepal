@@ -26,9 +26,9 @@ export function ContactPage() {
 
   const validate = () => {
     const e: Record<string, string> = {};
-    if (!form.name.trim()) e.name = 'Required';
-    if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = 'Valid email required';
-    if (!form.message.trim() || form.message.trim().length < 10) e.message = 'Min 10 characters';
+    if (!form.name.trim()) e.name = t.contactRequired;
+    if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = t.contactValidEmail;
+    if (!form.message.trim() || form.message.trim().length < 10) e.message = t.contactMinLength;
     setErrors(e);
     return Object.keys(e).length === 0;
   };
@@ -122,7 +122,7 @@ export function ContactPage() {
                         </div>
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-faint mb-1.5">Subject</label>
+                        <label className="block text-xs font-semibold text-faint mb-1.5">{t.contactSubject}</label>
                         <select value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })}
                           className="w-full px-4 py-3 rounded-2xl border border-line bg-bg text-sm outline-none focus:border-ink focus:bg-white transition-colors">
                           <option value="general">General Inquiry</option>
