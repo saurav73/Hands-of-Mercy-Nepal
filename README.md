@@ -34,7 +34,9 @@ sign-ups, and contact information.
 - `@react-three/fiber` / `@react-three/drei` / `@react-three/postprocessing`
   for the 3D hero and section scenes
 - Framer Motion 12 animations, Lucide icons
-- i18n via a built-in `LanguageContext` (English / Nepali) — 175 keys in each locale with full EN/NE parity, verified 2026-12-07, counted from `src/data/translations.ts`
+- i18n via a built-in `LanguageContext` (English / Nepali) — 179 keys in each locale with full EN/NE parity, verified 2026-12-08, counted from `src/data/translations.ts`
+
+`index.html` carries the SEO head: page title "Hands of Mercy Nepal | Free Tuition & Educational Care" (54 characters, inside the 50-60 rule) and meta description (123 characters, inside the 145-character limit).
 
 ## Getting started
 
