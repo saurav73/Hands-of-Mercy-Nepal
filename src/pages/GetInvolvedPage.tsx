@@ -97,13 +97,15 @@ export function GetInvolvedPage() {
                     <button
                       className="w-full flex items-center justify-between p-5 text-left bg-bg hover:bg-line/50 transition-colors"
                       onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                      aria-expanded={openFaq === i}
+                      aria-controls={`faq-panel-${i}`}
                     >
                       <span className="font-medium text-ink text-sm pr-4">{faq.q}</span>
                       <ChevronDown className={`h-5 w-5 text-faint shrink-0 transition-transform duration-300 ${openFaq === i ? 'rotate-180' : ''}`} />
                     </button>
                     <AnimatePresence>
                       {openFaq === i && (
-                        <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }} className="overflow-hidden">
+                        <motion.div id={`faq-panel-${i}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }} className="overflow-hidden">
                           <p className="px-5 pb-5 text-[15px] text-muted leading-relaxed">{faq.a}</p>
                         </motion.div>
                       )}

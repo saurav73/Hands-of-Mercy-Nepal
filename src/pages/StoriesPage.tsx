@@ -49,7 +49,7 @@ export function StoriesPage() {
                   onClick={() => setSel(i)}
                   role="button"
                   tabIndex={0}
-                  onKeyDown={(e) => e.key === 'Enter' && setSel(i)}
+                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSel(i); } }}
                 >
                   <div className="flex items-center gap-2 mb-4">
                     <span className="text-[10px] font-bold text-faint bg-bg px-2 py-0.5 rounded-full">{story.cat}</span>
