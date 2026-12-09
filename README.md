@@ -34,7 +34,7 @@ sign-ups, and contact information.
 - `@react-three/fiber` / `@react-three/drei` / `@react-three/postprocessing`
   for the 3D hero and section scenes
 - Framer Motion 12 animations, Lucide icons
-- i18n via a built-in `LanguageContext` (English / Nepali) — 179 keys in each locale with full EN/NE parity, verified 2026-12-08, counted from `src/data/translations.ts`
+- i18n via a built-in `LanguageContext` (English / Nepali) — 187 keys in each locale with full EN/NE parity, verified 2026-12-09, counted from `src/data/translations.ts`
 
 `index.html` carries the SEO head: page title "Hands of Mercy Nepal | Free Tuition & Educational Care" (54 characters, inside the 50-60 rule) and meta description (123 characters, inside the 145-character limit).
 
@@ -89,7 +89,7 @@ src/
 ```
 
 In total, `src/` holds 39 `.tsx` files (pages + components) and 5 `.ts` modules, counted from the tree.
-`vite.config.ts` maps the `@` import alias to `./src` (used by 62 imports across `src/`, counted from the tree), and pins the dev server to port 3000.
+`vite.config.ts` maps the `@` import alias to `./src` (used by 63 imports across `src/`, counted from the tree), and pins the dev server to port 3000.
 
 `App.tsx` declares 9 routes: the 8 pages plus a `*` catch-all to `NotFoundPage`, all inside the shared `PageLayout`, counted from `src/App.tsx`.
 
