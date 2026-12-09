@@ -138,6 +138,10 @@ export const translations = {
     galleryCat1: 'Classes & Learning',
     galleryCat2: 'Community & Fellowship',
     galleryCat3: 'Children & Activities',
+    galleryClose: 'Close image viewer',
+    galleryPrev: 'Previous image',
+    galleryNext: 'Next image',
+    modalClose: 'Close modal',
 
     // Get Involved
     getInvolvedEyebrow: 'Get Involved',
@@ -352,6 +356,10 @@ export const translations = {
     galleryCat1: 'कक्षा र सिकाइ',
     galleryCat2: 'सामुदायिक र सहभागिता',
     galleryCat3: 'बालबालिका र गतिविधिहरू',
+    galleryClose: 'तस्बिर हेर्ने विन्डो बन्द गर्नुहोस्',
+    galleryPrev: 'अघिल्लो तस्बिर',
+    galleryNext: 'अर्को तस्बिर',
+    modalClose: 'मोडल बन्द गर्नुहोस्',
 
     // Get Involved
     getInvolvedEyebrow: 'सहभागी हुनुहोस्',

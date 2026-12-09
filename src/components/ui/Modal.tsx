@@ -6,6 +6,7 @@ import { useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import { cn } from '@/utils/cn';
+import { useLang } from '@/contexts/LanguageContext';
 
 interface ModalProps {
   isOpen: boolean;
@@ -16,6 +17,7 @@ interface ModalProps {
 }
 
 export function Modal({ isOpen, onClose, title, children, className }: ModalProps) {
+  const { t } = useLang();
   const overlayRef = useRef<HTMLDivElement>(null);
   const previousActiveElement = useRef<HTMLElement | null>(null);
 
@@ -73,7 +75,7 @@ export function Modal({ isOpen, onClose, title, children, className }: ModalProp
               <button
                 onClick={onClose}
                 className="ml-auto rounded-full p-2 text-faint hover:bg-bg hover:text-ink transition-colors"
-                aria-label="Close modal"
+                aria-label={t.modalClose}
               >
                 <X className="h-5 w-5" />
               </button>

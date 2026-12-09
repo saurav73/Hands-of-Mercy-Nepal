@@ -66,7 +66,7 @@ export function GalleryPage() {
         <Container>
           <div className="flex flex-wrap justify-center gap-2 mb-12">
             {cats.map((cat) => (
-              <button key={cat.key} onClick={() => setActive(cat.key)}
+              <button key={cat.key} onClick={() => setActive(cat.key)} aria-pressed={active === cat.key}
                 className={cn('px-5 py-2.5 text-sm font-medium rounded-full transition-all duration-200',
                   active === cat.key ? 'bg-ink text-white' : 'bg-white text-muted border border-line hover:border-ink hover:text-ink')}>
                 {cat.label}
@@ -113,9 +113,9 @@ export function GalleryPage() {
         {lightbox !== null && filtered[lightbox] && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 flex items-center justify-center bg-ink/95 backdrop-blur-sm" onClick={() => setLightbox(null)}>
-            <button onClick={() => setLightbox(null)} className="absolute top-4 right-4 p-3 text-white/60 hover:text-white rounded-full hover:bg-white/10 z-10"><X className="h-6 w-6" /></button>
-            <button onClick={(e) => { e.stopPropagation(); prev(); }} className="absolute left-4 p-3 text-white/60 hover:text-white rounded-full hover:bg-white/10 z-10"><ChevronLeft className="h-8 w-8" /></button>
-            <button onClick={(e) => { e.stopPropagation(); next(); }} className="absolute right-4 p-3 text-white/60 hover:text-white rounded-full hover:bg-white/10 z-10"><ChevronRight className="h-8 w-8" /></button>
+            <button onClick={() => setLightbox(null)} aria-label={t.galleryClose} className="absolute top-4 right-4 p-3 text-white/60 hover:text-white rounded-full hover:bg-white/10 z-10"><X className="h-6 w-6" /></button>
+            <button onClick={(e) => { e.stopPropagation(); prev(); }} aria-label={t.galleryPrev} className="absolute left-4 p-3 text-white/60 hover:text-white rounded-full hover:bg-white/10 z-10"><ChevronLeft className="h-8 w-8" /></button>
+            <button onClick={(e) => { e.stopPropagation(); next(); }} aria-label={t.galleryNext} className="absolute right-4 p-3 text-white/60 hover:text-white rounded-full hover:bg-white/10 z-10"><ChevronRight className="h-8 w-8" /></button>
             <motion.div key={lightbox} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}
               className="max-w-4xl max-h-[85vh] w-full mx-8" onClick={(e) => e.stopPropagation()}>
               <img src={filtered[lightbox].imageUrl} alt={filtered[lightbox].title} className="w-full h-full object-contain rounded-3xl" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
