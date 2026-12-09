@@ -6,6 +6,7 @@ export type Lang = 'en' | 'ne';
 export const translations = {
   en: {
     // Navbar
+    navHome: 'Home',
     navAbout: 'About Us',
     navEducation: 'Education',
     navImpact: 'Impact',
@@ -14,6 +15,9 @@ export const translations = {
     navGetInvolved: 'Get Involved',
     navContact: 'Contact',
     navCta: 'Support Our Mission',
+    navToggleMenu: 'Toggle menu',
+    navCloseMenu: 'Close menu',
+    navSwitchLanguage: 'Switch language',
 
     // Hero
     heroBadge: '100% Free Tuition Program',
@@ -216,6 +220,7 @@ export const translations = {
   },
   ne: {
     // Navbar
+    navHome: 'गृहपृष्ठ',
     navAbout: 'हाम्रो बारेमा',
     navEducation: 'शिक्षा',
     navImpact: 'प्रभाव',
@@ -224,6 +229,9 @@ export const translations = {
     navGetInvolved: 'सहभागी हुनुहोस्',
     navContact: 'सम्पर्क',
     navCta: 'हाम्रो मिसनलाई सहयोग गर्नुहोस्',
+    navToggleMenu: 'मेनु खोल्नुहोस् वा बन्द गर्नुहोस्',
+    navCloseMenu: 'मेनु बन्द गर्नुहोस्',
+    navSwitchLanguage: 'भाषा परिवर्तन गर्नुहोस्',
 
     // Hero
     heroBadge: '१००% निःशुल्क ट्युसन कार्यक्रम',

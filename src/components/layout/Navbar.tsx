@@ -36,7 +36,7 @@ export function Navbar() {
   }, [location.pathname]);
 
   const navLinks = [
-    { to: '/', label: 'Home' },
+    { to: '/', label: t.navHome },
     { to: '/about', label: t.navAbout },
     { to: '/education', label: t.navEducation },
     { to: '/impact', label: t.navImpact },
@@ -75,7 +75,7 @@ export function Navbar() {
           </div>
 
           <div className="hidden lg:flex items-center gap-3">
-            <button onClick={toggleLang} className="flex items-center gap-1 px-2.5 py-1.5 text-[13px] text-muted hover:text-ink rounded-lg transition-colors">
+            <button onClick={toggleLang} aria-label={t.navSwitchLanguage} className="flex items-center gap-1 px-2.5 py-1.5 text-[13px] text-muted hover:text-ink rounded-lg transition-colors">
               <Globe className="h-3.5 w-3.5" />
               {lang === 'en' ? 'NE' : 'EN'}
             </button>
@@ -85,10 +85,10 @@ export function Navbar() {
           </div>
 
           <div className="lg:hidden flex items-center gap-1 relative z-10">
-            <button onClick={toggleLang} className="p-2 text-muted hover:text-ink transition-colors">
+            <button onClick={toggleLang} aria-label={t.navSwitchLanguage} className="p-2 text-muted hover:text-ink transition-colors">
               <Globe className="h-5 w-5" />
             </button>
-            <button onClick={() => setMobileOpen(!mobileOpen)} className="p-2 text-ink" aria-label="Toggle menu">
+            <button onClick={() => setMobileOpen(!mobileOpen)} className="p-2 text-ink" aria-label={t.navToggleMenu} aria-expanded={mobileOpen}>
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
@@ -105,7 +105,7 @@ export function Navbar() {
               className="fixed top-0 right-0 bottom-0 w-[280px] max-w-[85vw] bg-white shadow-xl z-50 lg:hidden">
               <div className="flex items-center justify-between p-5 border-b border-line">
                 <Logo size="sm" />
-                <button onClick={() => setMobileOpen(false)} className="p-2 text-ink">
+                <button onClick={() => setMobileOpen(false)} className="p-2 text-ink" aria-label={t.navCloseMenu}>
                   <X className="h-5 w-5" />
                 </button>
               </div>
