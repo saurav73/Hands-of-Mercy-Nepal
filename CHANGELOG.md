@@ -1,5 +1,12 @@
 # Changelog — Hand of Mercy Nepal
 
+## 2026-12-09
+- i18n/a11y: Navbar's Home link was the only hardcoded-English nav label and its menu/language buttons had English-only or missing aria-labels; four new keys in each locale (`navHome`, `navToggleMenu`, `navCloseMenu`, `navSwitchLanguage`) now translate them, and the mobile menu toggle reports `aria-expanded`
+- a11y/i18n: Gallery lightbox close/previous/next icon buttons had no accessible names and the Modal close label was hardcoded English; four new keys in each locale (`galleryClose`, `galleryPrev`, `galleryNext`, `modalClose`) now label them translated, and gallery category filters report `aria-pressed` — 187 keys per locale, full EN/NE parity, no duplicates, unused-key count unchanged at 46
+- a11y: Get Involved FAQ toggles now report `aria-expanded` and point `aria-controls` at their panels; Stories cards (`role="button"`) now activate on Space as well as Enter, with Space's page scroll prevented
+- README: i18n line now records 187 keys per locale, verified 2026-12-09; `@/` import count updated 62 to 63 (Modal now imports `useLang` via the alias)
+- Verified with `tsc --noEmit` (clean) and a full `vite build` (built in 30.04s, chunk-size warning only); dead-code/dead-data flags unchanged (`STORIES_DATA` and `FAQS_DATA` still exported but imported by nothing), left untouched pending Saurav's call
+
 ## 2026-12-08
 - i18n: the Contact form's validation messages ('Required', 'Valid email required', 'Min 10 characters') and the Subject label were hardcoded English, so Nepali mode showed English errors; four new keys in each locale (`contactRequired`, `contactValidEmail`, `contactMinLength`, `contactSubject`) now render them translated — 179 keys per locale, full EN/NE parity, no duplicates, unused-key count unchanged at 46. Verified with `tsc --noEmit` and a full `vite build` (built in 19.33s, chunk-size warning only)
 - README: i18n line now records 179 keys per locale, verified 2026-12-08; new note documents the `index.html` SEO head (title 54 characters, meta description 123 characters, both inside the usual limits)
