@@ -1,5 +1,8 @@
 # Changelog — Hand of Mercy Nepal
 
+## 2026-12-10
+- README: added `App.tsx` to the project-structure tree and linked this changelog from the Maintainers section
+
 ## 2026-12-09
 - i18n/a11y: Navbar's Home link was the only hardcoded-English nav label and its menu/language buttons had English-only or missing aria-labels; four new keys in each locale (`navHome`, `navToggleMenu`, `navCloseMenu`, `navSwitchLanguage`) now translate them, and the mobile menu toggle reports `aria-expanded`
 - a11y/i18n: Gallery lightbox close/previous/next icon buttons had no accessible names and the Modal close label was hardcoded English; four new keys in each locale (`galleryClose`, `galleryPrev`, `galleryNext`, `modalClose`) now label them translated, and gallery category filters report `aria-pressed` — 187 keys per locale, full EN/NE parity, no duplicates, unused-key count unchanged at 46
