@@ -77,6 +77,7 @@ live site.
 
 ```
 src/
+  App.tsx       # route declarations inside the shared PageLayout
   pages/        # the 9 page components: About, Contact, Education, Gallery, GetInvolved, Home, Impact, Stories (8 routes) + NotFound (the 404 page)
   components/   # layout, branding, ui primitives, three/ 3D scenes, svg
   data/         # organization data + EN/NE translations
@@ -106,3 +107,5 @@ in new files instead of relative `../../` paths.
 
 Built and maintained by Saurav (saurav73).
 Organization contact: info@handsofmercynepal.org.np
+
+See [CHANGELOG.md](CHANGELOG.md) for dated project changes.
