@@ -17,7 +17,7 @@ export function ContactPage() {
     { icon: Mail, label: t.contactEmailLabel, value: ORG_INFO.contact.email, href: `mailto:${ORG_INFO.contact.email}` },
     { icon: Phone, label: t.contactPhoneLabel, value: ORG_INFO.contact.phone, href: CONTACT_PHONE_HREF },
     { icon: MapPin, label: t.contactLocation, value: ORG_INFO.location.fullAddress, href: `https://maps.google.com/?q=${encodeURIComponent(ORG_INFO.location.fullAddress)}` },
-    { icon: Clock, label: 'Program Hours', value: 'Sunday - Thursday, 4:00 PM - 6:00 PM', href: null },
+    { icon: Clock, label: t.contactHoursLabel, value: t.contactHoursValue, href: null },
   ];
   const [form, setForm] = useState({ name: '', email: '', subject: 'general', message: '' });
   const [sending, setSending] = useState(false);
@@ -80,7 +80,7 @@ export function ContactPage() {
                         ) : (
                           <p className="text-sm font-medium text-ink">{item.value}</p>
                         )}
-                        {item.label === 'Phone' && <PlaceholderNotice className="mt-1.5" />}
+                        {item.label === t.contactPhoneLabel && <PlaceholderNotice className="mt-1.5" />}
                       </div>
                     </div>
                   </div>
@@ -92,16 +92,16 @@ export function ContactPage() {
             <div className="lg:col-span-3">
               <ScrollReveal>
                 <div className="rounded-3xl bg-white border border-line p-8">
-                  <h2 className="text-2xl font-semibold text-ink mb-1">Send Us a Message</h2>
-                  <p className="text-sm text-muted mb-6">We'll respond within 24 hours.</p>
+                  <h2 className="text-2xl font-semibold text-ink mb-1">{t.contactFormTitle}</h2>
+                  <p className="text-sm text-muted mb-6">{t.contactFormNote}</p>
                   {sent ? (
                     <div className="py-16 text-center">
                       <div className="w-14 h-14 rounded-full bg-bg flex items-center justify-center mx-auto mb-4">
                         <CheckCircle className="h-7 w-7 text-ink" />
                       </div>
-                      <h3 className="text-xl font-semibold text-ink mb-2">Message Sent</h3>
+                      <h3 className="text-xl font-semibold text-ink mb-2">{t.contactSentTitle}</h3>
                       <p className="text-sm text-muted">{t.contactSuccess}</p>
-                      <button onClick={() => setSent(false)} className="mt-5 text-sm font-medium text-ink hover:underline">Send another message</button>
+                      <button onClick={() => setSent(false)} className="mt-5 text-sm font-medium text-ink hover:underline">{t.contactSendAnother}</button>
                     </div>
                   ) : (
                     <form onSubmit={handleSubmit} className="space-y-4">
