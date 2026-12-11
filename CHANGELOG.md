@@ -1,5 +1,12 @@
 # Changelog — Hand of Mercy Nepal
 
+## 2026-12-11
+- i18n: the Contact form's subject `<select>` options were hardcoded English, so Nepali mode showed English options; five new keys in each locale (`contactSubjectGeneral`, `contactSubjectDonate`, `contactSubjectVolunteer`, `contactSubjectPartner`, `contactSubjectVisit`) now render the same five options translated — the existing `contactInquiry1-4` keys describe a different option set and stay untouched
+- i18n: the Contact page's remaining hardcoded copy (form heading, response note, success heading, 'send another' button, Program Hours label/value) is now translated via six new keys in each locale (`contactFormTitle`, `contactFormNote`, `contactSentTitle`, `contactSendAnother`, `contactHoursLabel`, `contactHoursValue`); also fixed the phone `PlaceholderNotice` check, which compared the translated label against the literal `'Phone'` and so never showed in Nepali mode — 198 keys per locale, full EN/NE parity, no duplicates
+- README: i18n line now records 198 keys per locale, verified 2026-12-11
+- Verified with `tsc --noEmit` (clean) and a full `vite build` (built in 14.46s, chunk-size warning only); the `src/` totals are unchanged (39 `.tsx` files, 5 `.ts` modules, 63 `@/` imports); the 9 App.tsx routes are unchanged (8 pages + `*` catch-all inside the shared `PageLayout`); the unused-key count is unchanged at 46 and the dead-code/dead-data flags are unchanged, left untouched pending Saurav's call
+- Re-verified: the live-site divergence note still stands — checked today, handofmercy.vercel.app still serves the simplified rewrite (title "Hands of Mercy Nepal, Free Tuition and Meals for Children in Bungamati"), not this repo's 3D build
+
 ## 2026-12-10
 - README: added `App.tsx` to the project-structure tree and linked this changelog from the Maintainers section
 
