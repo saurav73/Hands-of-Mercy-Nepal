@@ -125,11 +125,11 @@ export function ContactPage() {
                         <label className="block text-xs font-semibold text-faint mb-1.5">{t.contactSubject}</label>
                         <select value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })}
                           className="w-full px-4 py-3 rounded-2xl border border-line bg-bg text-sm outline-none focus:border-ink focus:bg-white transition-colors">
-                          <option value="general">General Inquiry</option>
-                          <option value="donate">Donation</option>
-                          <option value="volunteer">Volunteering</option>
-                          <option value="partner">Partnership</option>
-                          <option value="visit">Visit Request</option>
+                          <option value="general">{t.contactSubjectGeneral}</option>
+                          <option value="donate">{t.contactSubjectDonate}</option>
+                          <option value="volunteer">{t.contactSubjectVolunteer}</option>
+                          <option value="partner">{t.contactSubjectPartner}</option>
+                          <option value="visit">{t.contactSubjectVisit}</option>
                         </select>
                       </div>
                       <div>
