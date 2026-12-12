@@ -1,5 +1,12 @@
 # Changelog — Hand of Mercy Nepal
 
+## 2026-12-12
+- i18n: the About page's mission/vision cards, journey and values headings, partnership section, quote, and closing CTA were hardcoded English, so Nepali mode showed English there; 17 new keys in each locale now render them translated (the partner name stays a proper noun, with translated prefix/suffix around it), and the hero Contact button uses the new shared `ctaContactUs` key
+- i18n: the About page timeline (all four era labels, titles, and descriptions) was a hardcoded English array outside the component; it now reads 12 new keys per locale from `useLang()`
+- i18n: the Education page's section headings, subject cards, schedule rows and free-sessions note, and closing CTA were hardcoded English; 21 new keys in each locale now render them translated (session times stay as clock times; the Programs heading reuses the existing `eduEyebrow` key, whose text it already matched) — 248 keys per locale, full EN/NE parity, no duplicates
+- README: i18n line now records 248 keys per locale, verified 2026-12-12
+- Verified with `tsc --noEmit` (clean) and a full `vite build` (built in 43.98s, chunk-size warning only)
+
 ## 2026-12-11
 - i18n: the Contact form's subject `<select>` options were hardcoded English, so Nepali mode showed English options; five new keys in each locale (`contactSubjectGeneral`, `contactSubjectDonate`, `contactSubjectVolunteer`, `contactSubjectPartner`, `contactSubjectVisit`) now render the same five options translated — the existing `contactInquiry1-4` keys describe a different option set and stay untouched
 - i18n: the Contact page's remaining hardcoded copy (form heading, response note, success heading, 'send another' button, Program Hours label/value) is now translated via six new keys in each locale (`contactFormTitle`, `contactFormNote`, `contactSentTitle`, `contactSendAnother`, `contactHoursLabel`, `contactHoursValue`); also fixed the phone `PlaceholderNotice` check, which compared the translated label against the literal `'Phone'` and so never showed in Nepali mode — 198 keys per locale, full EN/NE parity, no duplicates
