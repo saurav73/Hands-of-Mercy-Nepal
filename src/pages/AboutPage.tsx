@@ -49,7 +49,7 @@ export function AboutPage() {
                 </Link>
                 <Link to="/contact">
                   <button className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium rounded-full border border-line hover:bg-bg transition-all">
-                    Contact Us
+                    {t.ctaContactUs}
                   </button>
                 </Link>
               </div>
@@ -66,8 +66,8 @@ export function AboutPage() {
         <Container>
           <div className="grid md:grid-cols-2 gap-4 max-w-4xl mx-auto">
             {[
-              { icon: Target, title: 'Our Mission', desc: 'To provide free, high-quality tuition and holistic educational encouragement to children in Nepal who lack access to adequate learning assistance, fostering confidence, character, and lifelong hope.' },
-              { icon: Sparkles, title: 'Our Vision', desc: 'A community where every child, regardless of economic background, has the guidance, books, and loving mentorship needed to learn and thrive.' },
+              { icon: Target, title: t.aboutMissionTitle, desc: t.aboutMissionDesc },
+              { icon: Sparkles, title: t.aboutVisionTitle, desc: t.aboutVisionDesc },
             ].map((item, i) => (
               <ScrollReveal key={i} delay={i * 0.1}>
                 <div className="rounded-3xl bg-white border border-line p-8 hover:shadow-card transition-all duration-300 h-full">
@@ -88,8 +88,8 @@ export function AboutPage() {
         <Container>
           <div className="text-center mb-16">
             <ScrollReveal>
-              <p className="text-xs tracking-widest uppercase text-faint mb-4">Our Journey</p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight">From Vision to Impact</h2>
+              <p className="text-xs tracking-widest uppercase text-faint mb-4">{t.aboutJourneyEyebrow}</p>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight">{t.aboutJourneyTitle}</h2>
             </ScrollReveal>
           </div>
           <div className="max-w-3xl mx-auto relative">
@@ -119,8 +119,8 @@ export function AboutPage() {
         <Container>
           <div className="text-center mb-14">
             <ScrollReveal>
-              <p className="text-xs tracking-widest uppercase text-faint mb-4">Our Values</p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight">What We Stand For</h2>
+              <p className="text-xs tracking-widest uppercase text-faint mb-4">{t.aboutValuesEyebrow}</p>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight">{t.aboutValuesTitle}</h2>
             </ScrollReveal>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -147,14 +147,14 @@ export function AboutPage() {
         <Container>
           <div className="max-w-3xl mx-auto text-center">
             <ScrollReveal>
-              <p className="text-xs tracking-widest uppercase text-faint mb-4">Partnership</p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight mb-6">Rooted in Fellowship</h2>
+              <p className="text-xs tracking-widest uppercase text-faint mb-4">{t.aboutPartnershipEyebrow}</p>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight mb-6">{t.aboutPartnershipTitle}</h2>
               <p className="text-lg text-muted leading-relaxed mb-4">
-                Hands of Mercy Nepal operates in deep partnership with <strong className="text-ink">Jyoti Great Commission Fellowship, Bungamati Church</strong>.
+                {t.aboutPartnershipPrefix}<strong className="text-ink">Jyoti Great Commission Fellowship, Bungamati Church</strong>{t.aboutPartnershipSuffix}
               </p>
               <div className="flex items-center justify-center gap-3 text-sm text-faint">
                 <MapPin className="h-4 w-4" />
-                <span>Bungamati, Lalitpur, Nepal</span>
+                <span>{t.aboutLocation}</span>
               </div>
             </ScrollReveal>
           </div>
@@ -167,7 +167,7 @@ export function AboutPage() {
           <div className="text-center max-w-2xl mx-auto">
             <Quote className="h-8 w-8 text-white/30 mx-auto mb-6" />
             <p className="font-serif text-xl md:text-2xl italic leading-relaxed">
-              "Compassion is not just a feeling — it is action."
+              "{t.aboutQuote}"
             </p>
           </div>
         </Container>
@@ -177,11 +177,11 @@ export function AboutPage() {
       <section className="py-24">
         <Container>
           <div className="text-center">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold mb-4 tracking-tight">Join Our Mission</h2>
-            <p className="text-muted mb-8 max-w-xl mx-auto text-lg">Whether through volunteering, donations, or simply spreading the word — you can help a child learn.</p>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold mb-4 tracking-tight">{t.aboutCtaTitle}</h2>
+            <p className="text-muted mb-8 max-w-xl mx-auto text-lg">{t.aboutCtaDesc}</p>
             <Link to="/get-involved">
               <button className="inline-flex items-center gap-2 px-8 py-4 bg-ink text-white text-sm font-medium rounded-full hover:bg-ink/90 transition-all">
-                Get Involved <ArrowRight className="h-4 w-4" />
+                {t.navGetInvolved} <ArrowRight className="h-4 w-4" />
               </button>
             </Link>
           </div>
