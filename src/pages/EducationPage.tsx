@@ -15,22 +15,20 @@ import type { ProgramItem } from '@/types';
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = { BookOpen, PenTool, HeartHandshake, Users };
 
-const SUBJECTS = [
-  { name: 'Mathematics', desc: 'From basic arithmetic to algebra, geometry, and SEE preparation.', icon: '📐' },
-  { name: 'Science', desc: 'General science concepts, experiments, and scientific thinking.', icon: '🔬' },
-  { name: 'English', desc: 'Grammar, reading comprehension, writing, and conversation skills.', icon: '📝' },
-  { name: 'Nepali', desc: 'Language proficiency, literature, and communication in Nepali.', icon: '📖' },
-];
-
-const SCHEDULE = [
-  { day: 'Sunday - Thursday', time: '4:00 PM - 6:00 PM', desc: 'Daily after-school tuition sessions' },
-  { day: 'Saturday', time: '10:00 AM - 12:00 PM', desc: 'Special activities, art, and character building' },
-];
-
 export function EducationPage() {
   const { t } = useLang();
   const [selectedProgram, setSelectedProgram] = useState<ProgramItem | null>(null);
 
+  const subjects = [
+    { name: t.eduSubject1Name, desc: t.eduSubject1Desc, icon: '📐' },
+    { name: t.eduSubject2Name, desc: t.eduSubject2Desc, icon: '🔬' },
+    { name: t.eduSubject3Name, desc: t.eduSubject3Desc, icon: '📝' },
+    { name: t.eduSubject4Name, desc: t.eduSubject4Desc, icon: '📖' },
+  ];
+  const schedule = [
+    { day: t.eduSchedule1Day, time: '4:00 PM - 6:00 PM', desc: t.eduSchedule1Desc },
+    { day: t.eduSchedule2Day, time: '10:00 AM - 12:00 PM', desc: t.eduSchedule2Desc },
+  ];
   const programs = [
     { ...PROGRAMS_DATA[0], title: t.eduProgram1Title, shortDesc: t.eduProgram1Short, fullDesc: t.eduProgram1Full, audience: t.eduProgram1Audience, badgeText: t.eduProgram1Badge, highlights: [t.eduProgram1H1, t.eduProgram1H2, t.eduProgram1H3, t.eduProgram1H4] },
     { ...PROGRAMS_DATA[1], title: t.eduProgram2Title, shortDesc: t.eduProgram2Short, fullDesc: t.eduProgram2Full, audience: t.eduProgram2Audience, badgeText: t.eduProgram2Badge, highlights: [t.eduProgram2H1, t.eduProgram2H2, t.eduProgram2H3, t.eduProgram2H4] },
@@ -57,7 +55,7 @@ export function EducationPage() {
                   </button>
                 </Link>
                 <Link to="/contact">
-                  <button className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium rounded-full border border-line hover:bg-bg transition-all">Contact Us</button>
+                  <button className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium rounded-full border border-line hover:bg-bg transition-all">{t.ctaContactUs}</button>
                 </Link>
               </div>
             </div>
@@ -73,8 +71,8 @@ export function EducationPage() {
         <Container>
           <div className="text-center mb-14">
             <ScrollReveal>
-              <p className="text-xs tracking-widest uppercase text-faint mb-4">Programs</p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight">Our Programs</h2>
+              <p className="text-xs tracking-widest uppercase text-faint mb-4">{t.eduProgramsEyebrow}</p>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight">{t.eduEyebrow}</h2>
             </ScrollReveal>
           </div>
           <div className="grid sm:grid-cols-2 gap-4">
@@ -119,12 +117,12 @@ export function EducationPage() {
         <Container>
           <div className="text-center mb-14">
             <ScrollReveal>
-              <p className="text-xs tracking-widest uppercase text-faint mb-4">Curriculum</p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight">Subjects We Cover</h2>
+              <p className="text-xs tracking-widest uppercase text-faint mb-4">{t.eduCurriculumEyebrow}</p>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight">{t.eduSubjectsTitle}</h2>
             </ScrollReveal>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {SUBJECTS.map((subj, i) => (
+            {subjects.map((subj, i) => (
               <ScrollReveal key={subj.name} delay={i * 0.08}>
                 <div className="bg-bg rounded-3xl border border-line p-7 text-center hover:shadow-card transition-all duration-300 h-full">
                   <div className="text-4xl mb-4">{subj.icon}</div>
@@ -143,12 +141,12 @@ export function EducationPage() {
           <div className="max-w-3xl mx-auto">
             <div className="text-center mb-14">
               <ScrollReveal>
-                <p className="text-xs tracking-widest uppercase text-faint mb-4">Schedule</p>
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight">When We Meet</h2>
+                <p className="text-xs tracking-widest uppercase text-faint mb-4">{t.eduScheduleEyebrow}</p>
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight">{t.eduScheduleTitle}</h2>
               </ScrollReveal>
             </div>
             <div className="space-y-3">
-              {SCHEDULE.map((s, i) => (
+              {schedule.map((s, i) => (
                 <ScrollReveal key={s.day} delay={i * 0.1}>
                   <div className="flex items-start gap-4 p-6 rounded-3xl bg-white border border-line hover:shadow-card transition-all duration-300">
                     <Clock className="h-5 w-5 text-faint shrink-0 mt-0.5" />
@@ -165,7 +163,7 @@ export function EducationPage() {
               <div className="mt-4 p-5 rounded-3xl bg-white border border-line">
                 <p className="text-sm text-muted flex items-center gap-2">
                   <Star className="h-4 w-4 text-faint" />
-                  <strong>Note:</strong> All sessions are completely free. No registration fees or material charges.
+                  <strong>{t.eduScheduleNoteLabel}</strong> {t.eduScheduleNote}
                 </p>
               </div>
             </ScrollReveal>
@@ -177,8 +175,8 @@ export function EducationPage() {
       <section className="py-24">
         <Container>
           <div className="text-center">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold mb-4 tracking-tight">Ready to Support Education?</h2>
-            <p className="text-muted mb-8 max-w-xl mx-auto text-lg">Every child deserves the tools to learn. Help us provide books, stationery, and mentorship.</p>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold mb-4 tracking-tight">{t.eduCtaTitle}</h2>
+            <p className="text-muted mb-8 max-w-xl mx-auto text-lg">{t.eduCtaDesc}</p>
             <Link to="/get-involved">
               <button className="inline-flex items-center gap-2 px-8 py-4 bg-ink text-white text-sm font-medium rounded-full hover:bg-ink/90 transition-all">
                 {t.heroCta1} <ArrowRight className="h-4 w-4" />
