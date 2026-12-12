@@ -11,15 +11,14 @@ import { Community3D } from '@/components/three/Community3D';
 
 const VALUE_ICONS = [Heart, BookOpen, Users, Sparkles];
 
-const TIMELINE = [
-  { year: 'Beginning', title: 'Vision Born', desc: 'A group of passionate individuals from Jyoti Great Commission Fellowship recognized the educational struggles of children in Bungamati.' },
-  { year: 'Foundation', title: 'Program Launched', desc: 'Free after-school tuition sessions began with a small group of volunteer tutors and a handful of eager students.' },
-  { year: 'Growth', title: 'Community Impact', desc: 'Word spread through Bungamati. More children enrolled, more volunteers joined, and local schools began partnering with us.' },
-  { year: 'Today', title: 'Growing Mission', desc: '65+ children receive daily tuition, mentorship, and educational supplies — all 100% free of charge.' },
-];
-
 export function AboutPage() {
   const { t } = useLang();
+  const timeline = [
+    { year: t.aboutTimeline1Year, title: t.aboutTimeline1Title, desc: t.aboutTimeline1Desc },
+    { year: t.aboutTimeline2Year, title: t.aboutTimeline2Title, desc: t.aboutTimeline2Desc },
+    { year: t.aboutTimeline3Year, title: t.aboutTimeline3Title, desc: t.aboutTimeline3Desc },
+    { year: t.aboutTimeline4Year, title: t.aboutTimeline4Title, desc: t.aboutTimeline4Desc },
+  ];
   const values = [
     { title: t.aboutValue1Title, desc: t.aboutValue1Desc },
     { title: t.aboutValue2Title, desc: t.aboutValue2Desc },
@@ -94,7 +93,7 @@ export function AboutPage() {
           </div>
           <div className="max-w-3xl mx-auto relative">
             <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-line" />
-            {TIMELINE.map((item, i) => (
+            {timeline.map((item, i) => (
               <ScrollReveal key={i} delay={i * 0.1}>
                 <div className={`relative flex items-start gap-6 mb-14 ${i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
                   <div className="hidden md:block md:w-1/2" />
