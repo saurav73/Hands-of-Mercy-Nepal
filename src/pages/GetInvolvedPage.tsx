@@ -11,23 +11,21 @@ import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { useLang } from '@/contexts/LanguageContext';
 import { Volunteer3D } from '@/components/three/Volunteer3D';
 
-const INVOLVEMENT = [
-  { icon: Heart, title: 'Donate', desc: 'Every rupee goes directly to books, supplies, and facilities for our students.' },
-  { icon: BookOpen, title: 'Volunteer', desc: 'Teach, mentor, or assist with after-school programs in Bungamati.' },
-  { icon: Users, title: 'Partner', desc: 'Schools, churches, and organizations can collaborate with our mission.' },
-  { icon: Megaphone, title: 'Spread the Word', desc: 'Share our story on social media and help us reach more supporters.' },
-];
-
-const FAQS = [
-  { q: 'Is my donation tax-deductible?', a: 'We are a registered non-profit operating in Nepal. Please consult your local tax advisor regarding deductibility in your country.' },
-  { q: 'Can I visit the programs?', a: 'Yes! We welcome visitors. Please contact us in advance so we can arrange a meaningful visit to our Bungamati center.' },
-  { q: 'How are funds used?', a: '100% of donations go toward educational materials, facility maintenance, volunteer support, and direct student assistance.' },
-  { q: 'Can I sponsor a specific child?', a: 'While we encourage general support for the program, we can discuss specific child sponsorship arrangements upon request.' },
-  { q: 'What qualifications do volunteers need?', a: 'No formal teaching qualifications are required. We provide orientation. The most important qualities are enthusiasm and genuine care.' },
-];
-
 export function GetInvolvedPage() {
   const { t } = useLang();
+  const involvement = [
+    { icon: Heart, title: t.getInvolvedWay1Title, desc: t.getInvolvedWay1Desc },
+    { icon: BookOpen, title: t.getInvolvedWay2Title, desc: t.getInvolvedWay2Desc },
+    { icon: Users, title: t.getInvolvedWay3Title, desc: t.getInvolvedWay3Desc },
+    { icon: Megaphone, title: t.getInvolvedWay4Title, desc: t.getInvolvedWay4Desc },
+  ];
+  const faqs = [
+    { q: t.getInvolvedFaq1Q, a: t.getInvolvedFaq1A },
+    { q: t.getInvolvedFaq2Q, a: t.getInvolvedFaq2A },
+    { q: t.getInvolvedFaq3Q, a: t.getInvolvedFaq3A },
+    { q: t.getInvolvedFaq4Q, a: t.getInvolvedFaq4A },
+    { q: t.getInvolvedFaq5Q, a: t.getInvolvedFaq5A },
+  ];
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   return (
@@ -55,12 +53,12 @@ export function GetInvolvedPage() {
         <Container>
           <div className="text-center mb-14">
             <ScrollReveal>
-              <p className="text-xs tracking-widest uppercase text-faint mb-4">Get Involved</p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight">Ways to Help</h2>
+              <p className="text-xs tracking-widest uppercase text-faint mb-4">{t.getInvolvedEyebrow}</p>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight">{t.getInvolvedWaysTitle}</h2>
             </ScrollReveal>
           </div>
           <div className="grid sm:grid-cols-2 gap-4">
-            {INVOLVEMENT.map((item, i) => (
+            {involvement.map((item, i) => (
               <ScrollReveal key={item.title} delay={i * 0.08}>
                 <div className="group bg-white rounded-3xl border border-line p-8 hover:shadow-card transition-all duration-300 h-full">
                   <div className="w-12 h-12 rounded-2xl bg-bg flex items-center justify-center mb-5 group-hover:bg-ink group-hover:text-white transition-all">
@@ -70,7 +68,7 @@ export function GetInvolvedPage() {
                   <p className="text-[15px] text-muted leading-relaxed mb-5">{item.desc}</p>
                   <Link to="/contact">
                     <button className="text-sm font-medium text-ink hover:gap-2 inline-flex items-center gap-1 transition-all">
-                      Contact Us <ArrowRight className="h-4 w-4" />
+                      {t.ctaContactUs} <ArrowRight className="h-4 w-4" />
                     </button>
                   </Link>
                 </div>
@@ -86,12 +84,12 @@ export function GetInvolvedPage() {
           <div className="max-w-3xl mx-auto">
             <div className="text-center mb-14">
               <ScrollReveal>
-                <p className="text-xs tracking-widest uppercase text-faint mb-4">FAQ</p>
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight">Frequently Asked Questions</h2>
+                <p className="text-xs tracking-widest uppercase text-faint mb-4">{t.getInvolvedFaqEyebrow}</p>
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight">{t.faqTitle}</h2>
               </ScrollReveal>
             </div>
             <div className="space-y-3">
-              {FAQS.map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <ScrollReveal key={i} delay={i * 0.05}>
                   <div className="rounded-3xl border border-line overflow-hidden">
                     <button
@@ -122,11 +120,11 @@ export function GetInvolvedPage() {
       <section className="py-24">
         <Container>
           <div className="text-center">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold mb-4 tracking-tight">Ready to Make a Difference?</h2>
-            <p className="text-muted mb-8 max-w-xl mx-auto text-lg">Join us in giving children the education and hope they deserve.</p>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold mb-4 tracking-tight">{t.getInvolvedCtaTitle}</h2>
+            <p className="text-muted mb-8 max-w-xl mx-auto text-lg">{t.getInvolvedCtaDesc}</p>
             <Link to="/contact">
               <button className="inline-flex items-center gap-2 px-8 py-4 bg-ink text-white text-sm font-medium rounded-full hover:bg-ink/90 transition-all">
-                Get in Touch <ArrowRight className="h-4 w-4" />
+                {t.getInvolved1Cta} <ArrowRight className="h-4 w-4" />
               </button>
             </Link>
           </div>
