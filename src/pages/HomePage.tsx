@@ -77,10 +77,10 @@ export function HomePage() {
       <section className="py-20 border-t border-line">
         <Container>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <Counter end={65} suffix="+" label="Children" />
-            <Counter end={100} suffix="%" label="Free" />
-            <Counter end={10} suffix="+" label="Tutors" />
-            <Counter end={4} suffix="" label="Programs" />
+            <Counter end={65} suffix="+" label={t.homeStatChildren} />
+            <Counter end={100} suffix="%" label={t.homeStatFree} />
+            <Counter end={10} suffix="+" label={t.homeStatTutors} />
+            <Counter end={4} suffix="" label={t.eduProgramsEyebrow} />
           </div>
         </Container>
       </section>
@@ -89,15 +89,15 @@ export function HomePage() {
       <section className="py-32 md:py-44">
         <Container>
           <div className="max-w-3xl mx-auto text-center">
-            <ScrollReveal><p className="text-xs tracking-widest uppercase text-faint mb-6">Our Mission</p></ScrollReveal>
+            <ScrollReveal><p className="text-xs tracking-widest uppercase text-faint mb-6">{t.aboutMissionTitle}</p></ScrollReveal>
             <ScrollReveal delay={0.1}>
               <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.1]">
-                Every child deserves the tools to learn
+                {t.homeMissionHeading}
               </h2>
             </ScrollReveal>
             <ScrollReveal delay={0.2}>
               <p className="mt-8 text-muted text-lg leading-relaxed max-w-xl mx-auto">
-                Hands of Mercy Nepal provides free tuition, mentorship, and educational supplies to children in Bungamati — because no child should be left behind.
+                {t.homeMissionDesc}
               </p>
             </ScrollReveal>
           </div>
@@ -109,16 +109,16 @@ export function HomePage() {
         <Container>
           <div className="text-center mb-16">
             <ScrollReveal>
-              <p className="text-xs tracking-widest uppercase text-faint mb-4">Process</p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight">From enrollment to impact</h2>
+              <p className="text-xs tracking-widest uppercase text-faint mb-4">{t.homeProcessEyebrow}</p>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight">{t.homeProcessTitle}</h2>
             </ScrollReveal>
           </div>
           <div className="grid md:grid-cols-4 gap-4">
             {[
-              { step: '01', icon: Users, title: 'Enroll', desc: 'Community referrals welcome all children.' },
-              { step: '02', icon: BookOpen, title: 'Teach', desc: 'Daily tuition from volunteer tutors.' },
-              { step: '03', icon: Heart, title: 'Mentor', desc: 'Values and life skills beyond academics.' },
-              { step: '04', icon: GraduationCap, title: 'Grow', desc: 'Students become community contributors.' },
+              { step: '01', icon: Users, title: t.homeStep1Title, desc: t.homeStep1Desc },
+              { step: '02', icon: BookOpen, title: t.homeStep2Title, desc: t.homeStep2Desc },
+              { step: '03', icon: Heart, title: t.homeStep3Title, desc: t.homeStep3Desc },
+              { step: '04', icon: GraduationCap, title: t.homeStep4Title, desc: t.homeStep4Desc },
             ].map((item, i) => (
               <ScrollReveal key={i} delay={i * 0.1}>
                 <div className="bg-white rounded-3xl border border-line p-7 h-full">
@@ -145,13 +145,13 @@ export function HomePage() {
               </div>
             </ScrollReveal>
             <ScrollReveal delay={0.15}>
-              <p className="text-xs tracking-widest uppercase text-faint mb-4">Education</p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight leading-[1.1]">Learning without limits</h2>
+              <p className="text-xs tracking-widest uppercase text-faint mb-4">{t.navEducation}</p>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight leading-[1.1]">{t.homeLearningTitle}</h2>
               <p className="mt-6 text-muted text-lg leading-relaxed">
-                Our volunteer tutors provide personalized attention in Math, Science, English, and Nepali — helping each child reach their potential.
+                {t.homeLearningDesc}
               </p>
               <Link to="/education" className="inline-flex items-center gap-2 mt-8 text-sm font-medium text-ink hover:gap-3 transition-all">
-                Explore programs <ArrowRight className="h-4 w-4" />
+                {t.homeExplorePrograms} <ArrowRight className="h-4 w-4" />
               </Link>
             </ScrollReveal>
           </div>
@@ -164,7 +164,7 @@ export function HomePage() {
           <div className="max-w-3xl mx-auto text-center">
             <ScrollReveal>
               <blockquote className="text-2xl sm:text-3xl md:text-4xl font-serif leading-[1.2] tracking-tight">
-                "Compassion is not just a feeling — it is action."
+                "{t.aboutQuote}"
               </blockquote>
               <p className="mt-8 text-sm text-white/40">Hands of Mercy Nepal</p>
             </ScrollReveal>
@@ -177,20 +177,20 @@ export function HomePage() {
         <Container>
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <ScrollReveal>
-              <p className="text-xs tracking-widest uppercase text-faint mb-4">Community</p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight leading-[1.1]">Built on fellowship</h2>
+              <p className="text-xs tracking-widest uppercase text-faint mb-4">{t.homeCommunityEyebrow}</p>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight leading-[1.1]">{t.homeCommunityTitle}</h2>
               <p className="mt-6 text-muted text-lg leading-relaxed">
-                Our tutors come from Jyoti Great Commission Fellowship — building a community that wraps around every child with care.
+                {t.homeCommunityDesc}
               </p>
               <div className="mt-8 flex gap-4">
                 <Link to="/about">
                   <button className="inline-flex items-center gap-2 px-6 py-3 bg-ink text-white text-sm font-medium rounded-full hover:bg-ink/90 transition-all">
-                    Learn more <ArrowRight className="h-4 w-4" />
+                    {t.homeLearnMore} <ArrowRight className="h-4 w-4" />
                   </button>
                 </Link>
                 <Link to="/contact">
                   <button className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium rounded-full border border-line hover:bg-bg transition-all">
-                    Contact
+                    {t.navContact}
                   </button>
                 </Link>
               </div>
@@ -209,16 +209,16 @@ export function HomePage() {
         <Container>
           <div className="text-center mb-16">
             <ScrollReveal>
-              <p className="text-xs tracking-widest uppercase text-faint mb-4">Programs</p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight">What we offer</h2>
+              <p className="text-xs tracking-widest uppercase text-faint mb-4">{t.eduProgramsEyebrow}</p>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight">{t.homeProgramsTitle}</h2>
             </ScrollReveal>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { icon: BookOpen, title: 'Tutoring', desc: 'Math, Science, English, Nepali — personalized.' },
-              { icon: GraduationCap, title: 'SEE Prep', desc: 'Exam coaching for secondary students.' },
-              { icon: Heart, title: 'Character', desc: 'Values, discipline, and life skills.' },
-              { icon: Users, title: 'Outreach', desc: 'Engaging families in the journey.' },
+              { icon: BookOpen, title: t.homeProgram1Title, desc: t.homeProgram1Desc },
+              { icon: GraduationCap, title: t.homeProgram2Title, desc: t.homeProgram2Desc },
+              { icon: Heart, title: t.homeProgram3Title, desc: t.homeProgram3Desc },
+              { icon: Users, title: t.homeProgram4Title, desc: t.homeProgram4Desc },
             ].map((item, i) => (
               <ScrollReveal key={i} delay={i * 0.08}>
                 <div className="bg-white rounded-3xl border border-line p-7 hover:shadow-card transition-all duration-300 group">
@@ -239,10 +239,10 @@ export function HomePage() {
         <Container>
           <div className="max-w-2xl mx-auto text-center">
             <ScrollReveal>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight leading-[1.1]">Ready to make a difference?</h2>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight leading-[1.1]">{t.homeCtaTitle}</h2>
             </ScrollReveal>
             <ScrollReveal delay={0.1}>
-              <p className="mt-6 text-muted text-lg leading-relaxed">Every donation, every hour of volunteering, every shared story helps a child learn and grow.</p>
+              <p className="mt-6 text-muted text-lg leading-relaxed">{t.homeCtaDesc}</p>
             </ScrollReveal>
             <ScrollReveal delay={0.2}>
               <div className="mt-10 flex flex-wrap justify-center gap-4">
@@ -252,7 +252,7 @@ export function HomePage() {
                   </button>
                 </Link>
                 <Link to="/contact">
-                  <button className="inline-flex items-center gap-2 px-8 py-4 text-sm font-medium rounded-full border border-line hover:bg-bg transition-all">Contact us</button>
+                  <button className="inline-flex items-center gap-2 px-8 py-4 text-sm font-medium rounded-full border border-line hover:bg-bg transition-all">{t.ctaContactUs}</button>
                 </Link>
               </div>
             </ScrollReveal>
