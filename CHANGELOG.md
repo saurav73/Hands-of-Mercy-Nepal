@@ -1,5 +1,13 @@
 # Changelog — Hand of Mercy Nepal
 
+## 2026-12-13
+- i18n: the Home page's stat labels, mission, process steps, learning/community sections, program cards, and closing CTA were hardcoded English, so Nepali mode showed English there; 33 new keys in each locale now render them translated (the Programs/Education/Our Mission/quote/Contact labels reuse existing keys whose text they already matched)
+- i18n: the Impact page's progress heading, four impact-area titles/descriptions, and closing CTA were hardcoded English (the areas array sat outside the component); 12 new keys in each locale now render them translated
+- i18n: the Stories page's category badges, "Every Story Matters" section, and closing CTA were hardcoded English; seven new keys in each locale now render them translated (the Get in Touch button reuses `getInvolved1Cta`)
+- i18n: the Get Involved page's Ways to Help cards, FAQ eyebrow and all five FAQ entries, and closing CTA were hardcoded English arrays outside the component; 22 new keys in each locale now render them translated (the headings and Contact/Get in Touch buttons reuse existing keys) — 322 keys per locale, full EN/NE parity, no duplicates
+- README: i18n line now records 322 keys per locale, verified 2026-12-13
+- Verified with `tsc --noEmit` (clean after each page) and a full `npm run build` (built in 27.46s, chunk-size warning only)
+
 ## 2026-12-12
 - i18n: the About page's mission/vision cards, journey and values headings, partnership section, quote, and closing CTA were hardcoded English, so Nepali mode showed English there; 17 new keys in each locale now render them translated (the partner name stays a proper noun, with translated prefix/suffix around it), and the hero Contact button uses the new shared `ctaContactUs` key
 - i18n: the About page timeline (all four era labels, titles, and descriptions) was a hardcoded English array outside the component; it now reads 12 new keys per locale from `useLang()`
