@@ -15,9 +15,9 @@ export function StoriesPage() {
   const { t } = useLang();
   const [sel, setSel] = useState<number | null>(null);
   const stories = [
-    { title: t.story1Title, excerpt: t.story1Excerpt, content: t.story1Content, author: t.story1Author, role: t.story1Role, cat: 'Student Journey', gradient: 'from-blue-500 to-blue-600' },
-    { title: t.story2Title, excerpt: t.story2Excerpt, content: t.story2Content, author: t.story2Author, role: t.story2Role, cat: 'Parent Perspective', gradient: 'from-indigo-500 to-indigo-600' },
-    { title: t.story3Title, excerpt: t.story3Excerpt, content: t.story3Content, author: t.story3Author, role: t.story3Role, cat: 'Volunteer Reflection', gradient: 'from-purple-500 to-purple-600' },
+    { title: t.story1Title, excerpt: t.story1Excerpt, content: t.story1Content, author: t.story1Author, role: t.story1Role, cat: t.story1Cat, gradient: 'from-blue-500 to-blue-600' },
+    { title: t.story2Title, excerpt: t.story2Excerpt, content: t.story2Content, author: t.story2Author, role: t.story2Role, cat: t.story2Cat, gradient: 'from-indigo-500 to-indigo-600' },
+    { title: t.story3Title, excerpt: t.story3Excerpt, content: t.story3Content, author: t.story3Author, role: t.story3Role, cat: t.story3Cat, gradient: 'from-purple-500 to-purple-600' },
   ];
 
   return (
@@ -85,9 +85,9 @@ export function StoriesPage() {
         <Container>
           <div className="max-w-3xl mx-auto text-center">
             <ScrollReveal>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight mb-6">Every Story Matters</h2>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight mb-6">{t.storiesEveryTitle}</h2>
               <p className="text-lg text-muted leading-relaxed">
-                Behind every story is a child who found hope, a parent who found peace, and a volunteer who found purpose.
+                {t.storiesEveryDesc}
               </p>
             </ScrollReveal>
           </div>
@@ -98,11 +98,11 @@ export function StoriesPage() {
       <section className="py-24">
         <Container>
           <div className="text-center">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold mb-4 tracking-tight">Share Your Story</h2>
-            <p className="text-muted mb-8 max-w-xl mx-auto text-lg">Have you been touched by Hands of Mercy? We'd love to hear from you.</p>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold mb-4 tracking-tight">{t.storiesShareTitle}</h2>
+            <p className="text-muted mb-8 max-w-xl mx-auto text-lg">{t.storiesShareDesc}</p>
             <Link to="/contact">
               <button className="inline-flex items-center gap-2 px-8 py-4 bg-ink text-white text-sm font-medium rounded-full hover:bg-ink/90 transition-all">
-                Get in Touch <ArrowRight className="h-4 w-4" />
+                {t.getInvolved1Cta} <ArrowRight className="h-4 w-4" />
               </button>
             </Link>
           </div>

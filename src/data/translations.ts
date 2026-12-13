@@ -226,6 +226,14 @@ export const translations = {
     story3Role: 'Volunteer Tutor',
     storiesReadMore: 'Read More',
 
+    story1Cat: 'Student Journey',
+    story2Cat: 'Parent Perspective',
+    story3Cat: 'Volunteer Reflection',
+    storiesEveryTitle: 'Every Story Matters',
+    storiesEveryDesc: 'Behind every story is a child who found hope, a parent who found peace, and a volunteer who found purpose.',
+    storiesShareTitle: 'Share Your Story',
+    storiesShareDesc: "Have you been touched by Hands of Mercy? We'd love to hear from you.",
+
     // Gallery
     galleryEyebrow: 'Photo Gallery',
     galleryTitle: 'Moments from Bungamati',
@@ -550,6 +558,14 @@ export const translations = {
     story3Author: '[स्वयंसेवक शिक्षक]',
     story3Role: 'स्वयंसेवक ट्युटर',
     storiesReadMore: 'थप पढ्नुहोस्',
+
+    story1Cat: 'विद्यार्थीको यात्रा',
+    story2Cat: 'अभिभावकको दृष्टिकोण',
+    story3Cat: 'स्वयंसेवकको प्रतिबिम्ब',
+    storiesEveryTitle: 'हरेक कथा महत्त्वपूर्ण छ',
+    storiesEveryDesc: 'हरेक कथाको पछाडि आशा पाएको बालबालिका, शान्ति पाएको अभिभावक, र उद्देश्य पाएको स्वयंसेवक छ।',
+    storiesShareTitle: 'तपाईंको कथा साझा गर्नुहोस्',
+    storiesShareDesc: 'के तपाईं ह्यान्ड्स अफ मर्सीबाट प्रभावित हुनुभएको छ? हामी तपाईंबाट सुन्न चाहन्छौं।',
 
     // Gallery
     galleryEyebrow: 'फोटो ग्यालरी',
