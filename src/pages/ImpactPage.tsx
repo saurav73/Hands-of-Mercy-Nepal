@@ -28,15 +28,14 @@ function StatCard({ stat, label, desc, icon: Icon }: { stat: typeof IMPACT_STATS
   );
 }
 
-const IMPACT_AREAS = [
-  { title: 'Academic Improvement', desc: 'Students show measurable grade improvements within 3 months.', icon: TrendingUp, pct: 85 },
-  { title: 'Regular Attendance', desc: 'Consistent daily attendance across all enrolled students.', icon: CheckCircle, pct: 92 },
-  { title: 'Family Engagement', desc: 'Parents actively participate in check-ins and coordination.', icon: Users, pct: 78 },
-  { title: 'SEE Preparation', desc: 'Secondary students receive dedicated exam preparation.', icon: GraduationCap, pct: 100 },
-];
-
 export function ImpactPage() {
   const { t } = useLang();
+  const impactAreas = [
+    { title: t.impactArea1Title, desc: t.impactArea1Desc, icon: TrendingUp, pct: 85 },
+    { title: t.impactArea2Title, desc: t.impactArea2Desc, icon: CheckCircle, pct: 92 },
+    { title: t.impactArea3Title, desc: t.impactArea3Desc, icon: Users, pct: 78 },
+    { title: t.impactArea4Title, desc: t.impactArea4Desc, icon: GraduationCap, pct: 100 },
+  ];
   const statLabels = [t.impactStat1Label, t.impactStat2Label, t.impactStat3Label, t.impactStat4Label];
   const statDescs = [t.impactStat1Desc, t.impactStat2Desc, t.impactStat3Desc, t.impactStat4Desc];
   const statIcons = [Heart, BookOpen, Users, Target];
@@ -79,12 +78,12 @@ export function ImpactPage() {
         <Container>
           <div className="text-center mb-14">
             <ScrollReveal>
-              <p className="text-xs tracking-widest uppercase text-faint mb-4">Progress</p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight">Where We're Making Headway</h2>
+              <p className="text-xs tracking-widest uppercase text-faint mb-4">{t.impactProgressEyebrow}</p>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight">{t.impactProgressTitle}</h2>
             </ScrollReveal>
           </div>
           <div className="max-w-3xl mx-auto space-y-3">
-            {IMPACT_AREAS.map((area, i) => (
+            {impactAreas.map((area, i) => (
               <ScrollReveal key={area.title} delay={i * 0.08}>
                 <div className="bg-bg rounded-3xl border border-line p-6">
                   <div className="flex items-center gap-4 mb-3">
@@ -119,8 +118,8 @@ export function ImpactPage() {
       <section className="py-24">
         <Container>
           <div className="text-center">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold mb-4 tracking-tight">Every Number Tells a Story</h2>
-            <p className="text-muted mb-8 max-w-xl mx-auto text-lg">Behind each statistic is a child whose life is being transformed.</p>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold mb-4 tracking-tight">{t.impactCtaTitle}</h2>
+            <p className="text-muted mb-8 max-w-xl mx-auto text-lg">{t.impactCtaDesc}</p>
             <Link to="/stories">
               <button className="inline-flex items-center gap-2 px-8 py-4 bg-ink text-white text-sm font-medium rounded-full hover:bg-ink/90 transition-all">
                 {t.storiesReadMore} <ArrowRight className="h-4 w-4" />
