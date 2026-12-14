@@ -97,11 +97,11 @@ export function GalleryPage() {
       <section className="py-24">
         <Container>
           <div className="text-center">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold mb-4 tracking-tight">See Our Work in Person</h2>
-            <p className="text-muted mb-8 max-w-xl mx-auto text-lg">Visit Bungamati and experience the impact of free education.</p>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold mb-4 tracking-tight">{t.galleryCtaTitle}</h2>
+            <p className="text-muted mb-8 max-w-xl mx-auto text-lg">{t.galleryCtaDesc}</p>
             <Link to="/contact">
               <button className="inline-flex items-center gap-2 px-8 py-4 bg-ink text-white text-sm font-medium rounded-full hover:bg-ink/90 transition-all">
-                Plan a Visit <ArrowRight className="h-4 w-4" />
+                {t.galleryCtaButton} <ArrowRight className="h-4 w-4" />
               </button>
             </Link>
           </div>

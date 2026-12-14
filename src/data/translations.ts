@@ -245,6 +245,9 @@ export const translations = {
     galleryClose: 'Close image viewer',
     galleryPrev: 'Previous image',
     galleryNext: 'Next image',
+    galleryCtaTitle: 'See Our Work in Person',
+    galleryCtaDesc: 'Visit Bungamati and experience the impact of free education.',
+    galleryCtaButton: 'Plan a Visit',
     modalClose: 'Close modal',
 
     // Get Involved
@@ -601,6 +604,9 @@ export const translations = {
     galleryClose: 'तस्बिर हेर्ने विन्डो बन्द गर्नुहोस्',
     galleryPrev: 'अघिल्लो तस्बिर',
     galleryNext: 'अर्को तस्बिर',
+    galleryCtaTitle: 'हाम्रो काम प्रत्यक्ष हेर्नुहोस्',
+    galleryCtaDesc: 'बुङ्गामती भ्रमण गर्नुहोस् र निःशुल्क शिक्षाको प्रभाव अनुभव गर्नुहोस्।',
+    galleryCtaButton: 'भ्रमणको योजना बनाउनुहोस्',
     modalClose: 'मोडल बन्द गर्नुहोस्',
 
     // Get Involved
