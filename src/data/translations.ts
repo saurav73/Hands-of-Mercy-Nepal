@@ -365,6 +365,11 @@ export const translations = {
     footerProg4: 'Family Collaboration',
     footerCopyright: 'All rights reserved. Built with love for the children of Bungamati.',
     footerNoFees: 'No fees collected through this website. All support is coordinated directly.',
+    footerNavigate: 'Navigate',
+    footerAboutHeading: 'About',
+    footerAboutText: 'A non-profit initiative in partnership with Jyoti Great Commission Fellowship, Bungamati Church, Nepal, providing free education to children in Bungamati.',
+    footerMadeWith: 'Made with',
+    footerForNepal: 'for Nepal',
 
     // Not found
     notFoundTitle: 'Page not found',
@@ -736,6 +741,11 @@ export const translations = {
     footerProg4: 'परिवार सहकार्य',
     footerCopyright: 'सबै अधिकार सुरक्षित। बुङ्गामतीका बालबालिकाहरूको लागि मायाले निर्माण गरिएको।',
     footerNoFees: 'यो वेबसाइटमार्फत कुनै शुल्क लिइँदैन। सबै सहयोग सिधै समन्वय गरिन्छ।',
+    footerNavigate: 'पृष्ठहरू',
+    footerAboutHeading: 'बारेमा',
+    footerAboutText: 'ज्योति ग्रेट कमिसन फेलोशिप, बुङ्गामती चर्च, नेपालसँग साझेदारीमा रहेको गैर-नाफामूलक पहल, जसले बुङ्गामतीका बालबालिकाहरूलाई निःशुल्क शिक्षा प्रदान गर्दछ।',
+    footerMadeWith: 'मायासहित',
+    footerForNepal: 'नेपालका लागि बनाइएको',
 
     // Not found
     notFoundTitle: 'पृष्ठ फेला परेन',

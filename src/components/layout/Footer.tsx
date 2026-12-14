@@ -9,19 +9,18 @@ import { Container } from '@/components/ui/Container';
 import { useLang } from '@/contexts/LanguageContext';
 import { ORG_INFO, CONTACT_PHONE_HREF } from '@/data/organizationData';
 
-const LINKS = [
-  { label: 'Home', to: '/' },
-  { label: 'About', to: '/about' },
-  { label: 'Education', to: '/education' },
-  { label: 'Impact', to: '/impact' },
-  { label: 'Stories', to: '/stories' },
-  { label: 'Gallery', to: '/gallery' },
-  { label: 'Get Involved', to: '/get-involved' },
-  { label: 'Contact', to: '/contact' },
-];
-
 export function Footer() {
   const { t } = useLang();
+  const links = [
+    { label: t.navHome, to: '/' },
+    { label: t.navAbout, to: '/about' },
+    { label: t.navEducation, to: '/education' },
+    { label: t.navImpact, to: '/impact' },
+    { label: t.navStories, to: '/stories' },
+    { label: t.navGallery, to: '/gallery' },
+    { label: t.navGetInvolved, to: '/get-involved' },
+    { label: t.navContact, to: '/contact' },
+  ];
   return (
     <footer className="border-t border-line">
       <Container>
@@ -49,9 +48,9 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-xs tracking-widest uppercase text-faint mb-4">Navigate</h4>
+            <h4 className="text-xs tracking-widest uppercase text-faint mb-4">{t.footerNavigate}</h4>
             <ul className="space-y-2.5">
-              {LINKS.map((link) => (
+              {links.map((link) => (
                 <li key={link.to}>
                   <Link to={link.to} className="text-sm text-muted hover:text-ink transition-colors">{link.label}</Link>
                 </li>
@@ -60,9 +59,9 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-xs tracking-widest uppercase text-faint mb-4">About</h4>
+            <h4 className="text-xs tracking-widest uppercase text-faint mb-4">{t.footerAboutHeading}</h4>
             <p className="text-sm text-muted leading-relaxed">
-              A non-profit initiative in partnership with {ORG_INFO.fellowship}, providing free education to children in Bungamati.
+              {t.footerAboutText}
             </p>
           </div>
         </div>
@@ -70,7 +69,7 @@ export function Footer() {
         <div className="border-t border-line py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-faint">&copy; {new Date().getFullYear()} {ORG_INFO.name}</p>
           <p className="flex items-center gap-1.5 text-xs text-faint">
-            Made with <Heart className="h-3 w-3 text-red-400 fill-current" /> for Nepal
+            {t.footerMadeWith} <Heart className="h-3 w-3 text-red-400 fill-current" /> {t.footerForNepal}
           </p>
         </div>
       </Container>
