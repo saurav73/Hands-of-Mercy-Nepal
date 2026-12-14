@@ -26,7 +26,18 @@ export function GalleryPage() {
     { key: 'Children & Activities', label: t.galleryCat3 },
   ];
 
-  const filtered = active === 'All' ? GALLERY_DATA : GALLERY_DATA.filter((g) => g.category === active);
+  // Titles/captions come from translations; GALLERY_DATA keeps the
+  // category, image, and English source text.
+  const items = [
+    { ...GALLERY_DATA[0], title: t.galleryItem1Title, caption: t.galleryItem1Caption },
+    { ...GALLERY_DATA[1], title: t.galleryItem2Title, caption: t.galleryItem2Caption },
+    { ...GALLERY_DATA[2], title: t.galleryItem3Title, caption: t.galleryItem3Caption },
+    { ...GALLERY_DATA[3], title: t.galleryItem4Title, caption: t.galleryItem4Caption },
+    { ...GALLERY_DATA[4], title: t.galleryItem5Title, caption: t.galleryItem5Caption },
+    { ...GALLERY_DATA[5], title: t.galleryItem6Title, caption: t.galleryItem6Caption },
+  ];
+
+  const filtered = active === 'All' ? items : items.filter((g) => g.category === active);
 
   const next = useCallback(() => { if (lightbox !== null) setLightbox((lightbox + 1) % filtered.length); }, [lightbox, filtered.length]);
   const prev = useCallback(() => { if (lightbox !== null) setLightbox((lightbox - 1 + filtered.length) % filtered.length); }, [lightbox, filtered.length]);
