@@ -1,5 +1,12 @@
 # Changelog — Hand of Mercy Nepal
 
+## 2026-12-14
+- i18n: the Gallery page's closing CTA ("See Our Work in Person" / "Plan a Visit") was hardcoded English, so Nepali mode showed English there; three new keys in each locale now render it translated
+- i18n: the six gallery items' titles and captions in `organizationData.ts` were rendered as-is in both locales; they now read 12 new keys per locale overlaid in `GalleryPage` (same pattern as the Education programs), with the data file keeping category, image, and English source text
+- i18n: the Footer's Navigate/About headings, partnership paragraph, and "Made with … for Nepal" line were hardcoded English, and its link labels duplicated the nav strings; five new keys in each locale cover the copy and the links now reuse the existing `nav*` keys — 342 keys per locale, full EN/NE parity, no duplicates
+- README: i18n line now records 342 keys per locale, verified 2026-12-14
+- Verified with `tsc --noEmit` (clean after each change) and a full `npm run build` (built in 1m 10s, chunk-size warning only)
+
 ## 2026-12-13
 - i18n: the Home page's stat labels, mission, process steps, learning/community sections, program cards, and closing CTA were hardcoded English, so Nepali mode showed English there; 33 new keys in each locale now render them translated (the Programs/Education/Our Mission/quote/Contact labels reuse existing keys whose text they already matched)
 - i18n: the Impact page's progress heading, four impact-area titles/descriptions, and closing CTA were hardcoded English (the areas array sat outside the component); 12 new keys in each locale now render them translated
