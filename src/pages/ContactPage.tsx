@@ -107,23 +107,23 @@ export function ContactPage() {
                     <form onSubmit={handleSubmit} className="space-y-4">
                       <div className="grid sm:grid-cols-2 gap-4">
                         <div>
-                          <label className="block text-xs font-semibold text-faint mb-1.5">{t.contactName}</label>
-                          <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })}
+                          <label htmlFor="contact-name" className="block text-xs font-semibold text-faint mb-1.5">{t.contactName}</label>
+                          <input id="contact-name" name="name" autoComplete="name" aria-required="true" aria-invalid={!!errors.name} aria-describedby={errors.name ? 'contact-name-error' : undefined} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })}
                             className={`w-full px-4 py-3 rounded-2xl border text-sm outline-none transition-colors ${errors.name ? 'border-red-300 bg-red-50/50' : 'border-line bg-bg focus:border-ink focus:bg-white'}`}
                             placeholder={t.contactNamePlaceholder} />
-                          {errors.name && <p className="text-xs text-red-500 mt-1">{errors.name}</p>}
+                          {errors.name && <p id="contact-name-error" className="text-xs text-red-500 mt-1">{errors.name}</p>}
                         </div>
                         <div>
-                          <label className="block text-xs font-semibold text-faint mb-1.5">{t.contactEmail}</label>
-                          <input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })}
+                          <label htmlFor="contact-email" className="block text-xs font-semibold text-faint mb-1.5">{t.contactEmail}</label>
+                          <input id="contact-email" name="email" type="email" autoComplete="email" aria-required="true" aria-invalid={!!errors.email} aria-describedby={errors.email ? 'contact-email-error' : undefined} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })}
                             className={`w-full px-4 py-3 rounded-2xl border text-sm outline-none transition-colors ${errors.email ? 'border-red-300 bg-red-50/50' : 'border-line bg-bg focus:border-ink focus:bg-white'}`}
                             placeholder={t.contactEmailPlaceholder} />
-                          {errors.email && <p className="text-xs text-red-500 mt-1">{errors.email}</p>}
+                          {errors.email && <p id="contact-email-error" className="text-xs text-red-500 mt-1">{errors.email}</p>}
                         </div>
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-faint mb-1.5">{t.contactSubject}</label>
-                        <select value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })}
+                        <label htmlFor="contact-subject" className="block text-xs font-semibold text-faint mb-1.5">{t.contactSubject}</label>
+                        <select id="contact-subject" name="subject" value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })}
                           className="w-full px-4 py-3 rounded-2xl border border-line bg-bg text-sm outline-none focus:border-ink focus:bg-white transition-colors">
                           <option value="general">{t.contactSubjectGeneral}</option>
                           <option value="donate">{t.contactSubjectDonate}</option>
@@ -133,11 +133,11 @@ export function ContactPage() {
                         </select>
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-faint mb-1.5">{t.contactMessage}</label>
-                        <textarea rows={5} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })}
+                        <label htmlFor="contact-message" className="block text-xs font-semibold text-faint mb-1.5">{t.contactMessage}</label>
+                        <textarea id="contact-message" name="message" rows={5} aria-required="true" aria-invalid={!!errors.message} aria-describedby={errors.message ? 'contact-message-error' : undefined} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })}
                           className={`w-full px-4 py-3 rounded-2xl border text-sm outline-none transition-colors resize-none ${errors.message ? 'border-red-300 bg-red-50/50' : 'border-line bg-bg focus:border-ink focus:bg-white'}`}
                           placeholder={t.contactMessagePlaceholder} />
-                        {errors.message && <p className="text-xs text-red-500 mt-1">{errors.message}</p>}
+                        {errors.message && <p id="contact-message-error" className="text-xs text-red-500 mt-1">{errors.message}</p>}
                       </div>
                       <button type="submit" className="w-full rounded-full py-3.5 bg-ink text-white text-sm font-medium hover:bg-ink/90 transition-all inline-flex items-center justify-center gap-2" disabled={sending}>
                         {sending ? t.contactSending : t.contactSend} <ArrowRight className="h-4 w-4" />
