@@ -1,5 +1,11 @@
 # Changelog — Hand of Mercy Nepal
 
+## 2026-12-15
+- i18n: the skip-to-content link in `PageLayout` was hardcoded English, so Nepali mode announced it in English; one new `skipToContent` key per locale now renders it translated — 343 keys per locale, full EN/NE parity, no duplicates (README count updated to match)
+- a11y: contact form labels were not associated with their fields and validation errors had no programmatic link; labels now use `htmlFor`/`id`, name/email get `autoComplete`, required fields carry `aria-required`, and errors are tied via `aria-invalid`/`aria-describedby` (custom translated validation still runs on submit)
+- a11y: gallery tiles were click-only `div`s, unreachable by keyboard; they are now focusable `role="button"` tiles that open the lightbox on Enter/Space with a visible focus ring, and the lightbox itself is labelled `role="dialog"`/`aria-modal` with the photo title
+- Verified with `tsc --noEmit` (clean) and a full `npm run build` (built in 27.77s, chunk-size warning only)
+
 ## 2026-12-14
 - i18n: the Gallery page's closing CTA ("See Our Work in Person" / "Plan a Visit") was hardcoded English, so Nepali mode showed English there; three new keys in each locale now render it translated
 - i18n: the six gallery items' titles and captions in `organizationData.ts` were rendered as-is in both locales; they now read 12 new keys per locale overlaid in `GalleryPage` (same pattern as the Education programs), with the data file keeping category, image, and English source text
