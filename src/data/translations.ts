@@ -18,6 +18,7 @@ export const translations = {
     navToggleMenu: 'Toggle menu',
     navCloseMenu: 'Close menu',
     navSwitchLanguage: 'Switch language',
+    skipToContent: 'Skip to main content',
 
     // Hero
     heroBadge: '100% Free Tuition Program',
@@ -394,6 +395,7 @@ export const translations = {
     navToggleMenu: 'मेनु खोल्नुहोस् वा बन्द गर्नुहोस्',
     navCloseMenu: 'मेनु बन्द गर्नुहोस्',
     navSwitchLanguage: 'भाषा परिवर्तन गर्नुहोस्',
+    skipToContent: 'मुख्य सामग्रीमा जानुहोस्',
 
     // Hero
     heroBadge: '१००% निःशुल्क ट्युसन कार्यक्रम',
