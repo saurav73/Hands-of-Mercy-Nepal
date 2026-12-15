@@ -89,8 +89,10 @@ export function GalleryPage() {
             <AnimatePresence mode="popLayout">
               {filtered.map((item, i) => (
                 <motion.div key={item.id} layout initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ duration: 0.3 }} className="group relative aspect-[4/3] rounded-3xl overflow-hidden bg-line cursor-pointer"
-                  onClick={() => setLightbox(i)}>
+                  transition={{ duration: 0.3 }} className="group relative aspect-[4/3] rounded-3xl overflow-hidden bg-line cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
+                  role="button" tabIndex={0} aria-label={item.title}
+                  onClick={() => setLightbox(i)}
+                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setLightbox(i); } }}>
                   <img src={item.imageUrl} alt={item.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
@@ -123,7 +125,8 @@ export function GalleryPage() {
       <AnimatePresence>
         {lightbox !== null && filtered[lightbox] && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-ink/95 backdrop-blur-sm" onClick={() => setLightbox(null)}>
+            className="fixed inset-0 z-50 flex items-center justify-center bg-ink/95 backdrop-blur-sm" onClick={() => setLightbox(null)}
+            role="dialog" aria-modal="true" aria-label={filtered[lightbox].title}>
             <button onClick={() => setLightbox(null)} aria-label={t.galleryClose} className="absolute top-4 right-4 p-3 text-white/60 hover:text-white rounded-full hover:bg-white/10 z-10"><X className="h-6 w-6" /></button>
             <button onClick={(e) => { e.stopPropagation(); prev(); }} aria-label={t.galleryPrev} className="absolute left-4 p-3 text-white/60 hover:text-white rounded-full hover:bg-white/10 z-10"><ChevronLeft className="h-8 w-8" /></button>
             <button onClick={(e) => { e.stopPropagation(); next(); }} aria-label={t.galleryNext} className="absolute right-4 p-3 text-white/60 hover:text-white rounded-full hover:bg-white/10 z-10"><ChevronRight className="h-8 w-8" /></button>
