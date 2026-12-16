@@ -1,5 +1,11 @@
 # Changelog — Hand of Mercy Nepal
 
+## 2026-12-16
+- a11y/i18n: `index.html` hardcodes `lang="en"` and nothing updated it, so Nepali mode was announced with English pronunciation rules; `LanguageProvider` now syncs `document.documentElement.lang` on every language change (no new keys — still 343 per locale, full EN/NE parity)
+- a11y: the `Modal` dialog (Education program and Stories detail views) restored focus to its opener on close but never moved focus in, so keyboard users stayed on the page behind the backdrop and Tab walked the background; opening now focuses the close button and Tab/Shift+Tab cycle inside the panel
+- fix: every Contact-page info link carried `target="_blank"`, so the email (`mailto:`) and phone (`tel:`) links spawned a blank tab before handing off to the mail/dialer app; only the external Google Maps link opens a new tab now
+- Verified with `tsc --noEmit` (clean after each change) and a full `npm run build` (built in 28.41s, chunk-size warning only)
+
 ## 2026-12-15
 - i18n: the skip-to-content link in `PageLayout` was hardcoded English, so Nepali mode announced it in English; one new `skipToContent` key per locale now renders it translated — 343 keys per locale, full EN/NE parity, no duplicates (README count updated to match)
 - a11y: contact form labels were not associated with their fields and validation errors had no programmatic link; labels now use `htmlFor`/`id`, name/email get `autoComplete`, required fields carry `aria-required`, and errors are tied via `aria-invalid`/`aria-describedby` (custom translated validation still runs on submit)
