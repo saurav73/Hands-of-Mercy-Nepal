@@ -1,6 +1,7 @@
 /**
- * Accessible modal dialog: closes on Escape and backdrop click, restores
- * focus to the opener on close.
+ * Accessible modal dialog: closes on Escape and backdrop click, moves
+ * focus into the dialog on open, traps Tab inside it, and restores focus
+ * to the opener on close.
  */
 import { useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -19,20 +20,45 @@ interface ModalProps {
 export function Modal({ isOpen, onClose, title, children, className }: ModalProps) {
   const { t } = useLang();
   const overlayRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const previousActiveElement = useRef<HTMLElement | null>(null);
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
+      if (e.key === 'Tab' && panelRef.current) {
+        // Keep Tab cycling inside the dialog instead of escaping to the
+        // page behind the backdrop.
+        const focusable = panelRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input, select, textarea, [tabIndex]:not([tabIndex="-1"])'
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     },
     [onClose]
   );
 
   useEffect(() => {
     if (isOpen) {
-      previousActiveElement.current = document.activeElement as HTMLElement;
+      // Only capture the opener once: onClose is a fresh closure on parent
+      // re-renders, which re-runs this effect while the dialog is open.
+      if (!panelRef.current?.contains(document.activeElement)) {
+        previousActiveElement.current = document.activeElement as HTMLElement;
+      }
       document.addEventListener('keydown', handleKeyDown);
       document.body.style.overflow = 'hidden';
+      // Move focus into the dialog (its close button) so keyboard and
+      // screen-reader users land inside it, not on the page behind it.
+      panelRef.current?.querySelector<HTMLElement>('button')?.focus();
     }
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
@@ -57,6 +83,7 @@ export function Modal({ isOpen, onClose, title, children, className }: ModalProp
           aria-labelledby={title ? 'modal-title' : undefined}
         >
           <motion.div
+            ref={panelRef}
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
