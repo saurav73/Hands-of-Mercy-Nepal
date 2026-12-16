@@ -16,7 +16,7 @@ export function ContactPage() {
   const INFO = [
     { icon: Mail, label: t.contactEmailLabel, value: ORG_INFO.contact.email, href: `mailto:${ORG_INFO.contact.email}` },
     { icon: Phone, label: t.contactPhoneLabel, value: ORG_INFO.contact.phone, href: CONTACT_PHONE_HREF },
-    { icon: MapPin, label: t.contactLocation, value: ORG_INFO.location.fullAddress, href: `https://maps.google.com/?q=${encodeURIComponent(ORG_INFO.location.fullAddress)}` },
+    { icon: MapPin, label: t.contactLocation, value: ORG_INFO.location.fullAddress, href: `https://maps.google.com/?q=${encodeURIComponent(ORG_INFO.location.fullAddress)}`, external: true },
     { icon: Clock, label: t.contactHoursLabel, value: t.contactHoursValue, href: null },
   ];
   const [form, setForm] = useState({ name: '', email: '', subject: 'general', message: '' });
@@ -76,7 +76,7 @@ export function ContactPage() {
                       <div>
                         <p className="text-xs font-semibold text-faint uppercase tracking-wider mb-0.5">{item.label}</p>
                         {item.href ? (
-                          <a href={item.href} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-ink hover:text-muted transition-colors">{item.value}</a>
+                          <a href={item.href} {...('external' in item && item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="text-sm font-medium text-ink hover:text-muted transition-colors">{item.value}</a>
                         ) : (
                           <p className="text-sm font-medium text-ink">{item.value}</p>
                         )}
