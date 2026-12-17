@@ -62,6 +62,7 @@ export function Navbar() {
               <Link
                 key={link.to}
                 to={link.to}
+                aria-current={location.pathname === link.to ? 'page' : undefined}
                 className={cn(
                   'px-3 py-1.5 text-[13px] rounded-lg transition-colors',
                   location.pathname === link.to
@@ -112,6 +113,7 @@ export function Navbar() {
               <div className="p-4">
                 {navLinks.map((link) => (
                   <Link key={link.to} to={link.to}
+                    aria-current={location.pathname === link.to ? 'page' : undefined}
                     className={cn(
                       'block px-3 py-3 text-sm rounded-lg transition-colors',
                       location.pathname === link.to ? 'text-ink font-medium bg-bg' : 'text-muted hover:text-ink'
