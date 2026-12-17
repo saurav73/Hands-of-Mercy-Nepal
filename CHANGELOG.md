@@ -1,5 +1,11 @@
 # Changelog — Hand of Mercy Nepal
 
+## 2026-12-17
+- seo/a11y: the SPA never changed `document.title`, so every route shared the static `index.html` title in tabs, history, and bookmarks (and Nepali mode kept an English title); `PageLayout` now derives a per-route title from the existing translated nav labels, with the not-found title on unknown URLs and the original title on home (no new keys — still 343 per locale, full EN/NE parity)
+- a11y: the active nav link was conveyed only by text color/weight; both the desktop and mobile nav lists now mark it with `aria-current="page"` for screen readers
+- fix: route changes smooth-scrolled through the full height of the page being left before settling at the top of the new one; navigation now jumps to the top instantly (`behavior: 'instant'`, overriding the `scroll-smooth` class on `<html>`)
+- Verified with `tsc --noEmit` (clean after each change) and a full `npm run build` (built in 26.42s, chunk-size warning only)
+
 ## 2026-12-16
 - a11y/i18n: `index.html` hardcodes `lang="en"` and nothing updated it, so Nepali mode was announced with English pronunciation rules; `LanguageProvider` now syncs `document.documentElement.lang` on every language change (no new keys — still 343 per locale, full EN/NE parity)
 - a11y: the `Modal` dialog (Education program and Stories detail views) restored focus to its opener on close but never moved focus in, so keyboard users stayed on the page behind the backdrop and Tab walked the background; opening now focuses the close button and Tab/Shift+Tab cycle inside the panel
