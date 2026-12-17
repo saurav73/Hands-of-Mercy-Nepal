@@ -32,7 +32,10 @@ export function Navbar() {
 
   useEffect(() => {
     setMobileOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Instant, not smooth: a route change should land at the top of the new
+    // page, not animate past the whole previous page height. 'instant'
+    // also overrides the scroll-smooth class on <html> in index.html.
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [location.pathname]);
 
   const navLinks = [
