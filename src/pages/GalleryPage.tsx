@@ -2,7 +2,7 @@
  * Gallery page: photo grid with lightbox viewer and the Gallery3D hero
  * scene.
  */
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -18,6 +18,8 @@ export function GalleryPage() {
   const { t } = useLang();
   const [active, setActive] = useState<Cat>('All');
   const [lightbox, setLightbox] = useState<number | null>(null);
+  const lightboxRef = useRef<HTMLDivElement>(null);
+  const lightboxCloseRef = useRef<HTMLButtonElement>(null);
 
   const cats: { key: Cat; label: string }[] = [
     { key: 'All', label: t.galleryCatAll },
@@ -42,12 +44,32 @@ export function GalleryPage() {
   const next = useCallback(() => { if (lightbox !== null) setLightbox((lightbox + 1) % filtered.length); }, [lightbox, filtered.length]);
   const prev = useCallback(() => { if (lightbox !== null) setLightbox((lightbox - 1 + filtered.length) % filtered.length); }, [lightbox, filtered.length]);
 
+  const lightboxOpen = lightbox !== null;
+
+  // The lightbox is aria-modal, so keyboard focus must move into it on
+  // open (otherwise Tab walks the page behind the backdrop) and return
+  // to the tile that opened it on close.
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const opener = document.activeElement as HTMLElement | null;
+    lightboxCloseRef.current?.focus();
+    return () => opener?.focus?.();
+  }, [lightboxOpen]);
+
   useEffect(() => {
     if (lightbox === null) return;
     const h = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setLightbox(null);
       if (e.key === 'ArrowRight') next();
       if (e.key === 'ArrowLeft') prev();
+      if (e.key === 'Tab' && lightboxRef.current) {
+        const focusable = Array.from(lightboxRef.current.querySelectorAll<HTMLElement>('button'));
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
     };
     document.addEventListener('keydown', h);
     document.body.style.overflow = 'hidden';
@@ -124,10 +146,10 @@ export function GalleryPage() {
       {/* Lightbox */}
       <AnimatePresence>
         {lightbox !== null && filtered[lightbox] && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+          <motion.div ref={lightboxRef} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 flex items-center justify-center bg-ink/95 backdrop-blur-sm" onClick={() => setLightbox(null)}
             role="dialog" aria-modal="true" aria-label={filtered[lightbox].title}>
-            <button onClick={() => setLightbox(null)} aria-label={t.galleryClose} className="absolute top-4 right-4 p-3 text-white/60 hover:text-white rounded-full hover:bg-white/10 z-10"><X className="h-6 w-6" /></button>
+            <button ref={lightboxCloseRef} onClick={() => setLightbox(null)} aria-label={t.galleryClose} className="absolute top-4 right-4 p-3 text-white/60 hover:text-white rounded-full hover:bg-white/10 z-10"><X className="h-6 w-6" /></button>
             <button onClick={(e) => { e.stopPropagation(); prev(); }} aria-label={t.galleryPrev} className="absolute left-4 p-3 text-white/60 hover:text-white rounded-full hover:bg-white/10 z-10"><ChevronLeft className="h-8 w-8" /></button>
             <button onClick={(e) => { e.stopPropagation(); next(); }} aria-label={t.galleryNext} className="absolute right-4 p-3 text-white/60 hover:text-white rounded-full hover:bg-white/10 z-10"><ChevronRight className="h-8 w-8" /></button>
             <motion.div key={lightbox} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}
