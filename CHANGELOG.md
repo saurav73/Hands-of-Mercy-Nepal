@@ -1,5 +1,11 @@
 # Changelog — Hand of Mercy Nepal
 
+## 2026-12-18
+- a11y: the gallery lightbox is `aria-modal` but never moved focus in, so keyboard focus stayed on the tile behind the backdrop and Tab walked the page underneath; opening now focuses the close button, Tab/Shift+Tab cycle among the lightbox controls, and closing returns focus to the tile that opened it
+- a11y: `ScrollReveal` slid/faded every section in regardless of the visitor's motion settings; it now checks `prefers-reduced-motion` (framer-motion `useReducedMotion`) and renders content in place for visitors who asked for reduced motion
+- seo: `index.html` had no Open Graph or Twitter card tags, so shared links rendered with no title/description preview card; `og:type`/`og:site_name`/`og:title`/`og:description` and the matching `twitter:` tags now reuse the existing title and description copy (no new i18n keys — still 343 per locale)
+- Verified with `tsc --noEmit` (clean after each change) and a full `npm run build` (built in 20.72s, chunk-size warning only)
+
 ## 2026-12-17
 - seo/a11y: the SPA never changed `document.title`, so every route shared the static `index.html` title in tabs, history, and bookmarks (and Nepali mode kept an English title); `PageLayout` now derives a per-route title from the existing translated nav labels, with the not-found title on unknown URLs and the original title on home (no new keys — still 343 per locale, full EN/NE parity)
 - a11y: the active nav link was conveyed only by text color/weight; both the desktop and mobile nav lists now mark it with `aria-current="page"` for screen readers
