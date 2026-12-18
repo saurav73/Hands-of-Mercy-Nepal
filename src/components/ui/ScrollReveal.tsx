@@ -3,7 +3,7 @@
  * once when they first enter the viewport.
  */
 import { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
 
 interface ScrollRevealProps {
   children: React.ReactNode;
@@ -16,6 +16,7 @@ interface ScrollRevealProps {
 export function ScrollReveal({ children, className = '', delay = 0, direction = 'up', distance = 40 }: ScrollRevealProps) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-60px' });
+  const reduceMotion = useReducedMotion();
 
   const directionMap = {
     up: { y: distance },
@@ -23,6 +24,12 @@ export function ScrollReveal({ children, className = '', delay = 0, direction = 
     left: { x: distance },
     right: { x: -distance },
   };
+
+  // Respect prefers-reduced-motion: content appears in place instead of
+  // sliding/fading in, which can trigger vestibular discomfort.
+  if (reduceMotion) {
+    return <div className={className}>{children}</div>;
+  }
 
   return (
     <motion.div
