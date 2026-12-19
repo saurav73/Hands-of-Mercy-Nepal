@@ -1,5 +1,11 @@
 # Changelog — Hand of Mercy Nepal
 
+## 2026-12-19
+- a11y: global smooth scrolling (`scroll-smooth` on `<html>` plus CSS) ignored visitors who asked their OS for reduced motion; a `prefers-reduced-motion` media query now restores instant scrolling
+- seo: `index.html` had Open Graph tags but no canonical link or `og:url`, so crawlers and share previews had no declared primary URL; both now point at https://handofmercy.vercel.app/ (no new i18n keys — still 343 per locale)
+- fix/a11y: the Contact form's `type="email"` field let native browser validation pre-empt the translated, `aria-describedby`-linked errors with untranslated bubbles; the form is now `noValidate` so the custom validation always runs, and the success panel is `role="status"` so screen readers announce it
+- Verified with `tsc --noEmit` (clean) and a full `npm run build` (built in 34.80s, chunk-size warning only)
+
 ## 2026-12-18
 - a11y: the gallery lightbox is `aria-modal` but never moved focus in, so keyboard focus stayed on the tile behind the backdrop and Tab walked the page underneath; opening now focuses the close button, Tab/Shift+Tab cycle among the lightbox controls, and closing returns focus to the tile that opened it
 - a11y: `ScrollReveal` slid/faded every section in regardless of the visitor's motion settings; it now checks `prefers-reduced-motion` (framer-motion `useReducedMotion`) and renders content in place for visitors who asked for reduced motion
