@@ -95,7 +95,7 @@ export function ContactPage() {
                   <h2 className="text-2xl font-semibold text-ink mb-1">{t.contactFormTitle}</h2>
                   <p className="text-sm text-muted mb-6">{t.contactFormNote}</p>
                   {sent ? (
-                    <div className="py-16 text-center">
+                    <div className="py-16 text-center" role="status">
                       <div className="w-14 h-14 rounded-full bg-bg flex items-center justify-center mx-auto mb-4">
                         <CheckCircle className="h-7 w-7 text-ink" />
                       </div>
@@ -104,7 +104,7 @@ export function ContactPage() {
                       <button onClick={() => setSent(false)} className="mt-5 text-sm font-medium text-ink hover:underline">{t.contactSendAnother}</button>
                     </div>
                   ) : (
-                    <form onSubmit={handleSubmit} className="space-y-4">
+                    <form onSubmit={handleSubmit} noValidate className="space-y-4">
                       <div className="grid sm:grid-cols-2 gap-4">
                         <div>
                           <label htmlFor="contact-name" className="block text-xs font-semibold text-faint mb-1.5">{t.contactName}</label>
