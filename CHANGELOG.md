@@ -1,5 +1,11 @@
 # Changelog — Hand of Mercy Nepal
 
+## 2026-12-20
+- fix: `main.tsx` and `App.tsx` each mounted a `LanguageProvider`, so the app ran with two nested language states and the outer one was dead; the entry point now mounts `App` directly (the single provider stays in `App.tsx`) and the README structure note matches
+- a11y: a failed Contact submit left focus on the submit button with no cue which field failed; focus now moves to the first invalid field so its translated, `aria-describedby`-linked error is announced
+- a11y: the `useCountUp` stat counters animated for 2s regardless of motion settings and kept setting state after unmount; reduced-motion visitors now see the final value at once and the animation frame is cancelled on unmount
+- Verified with `tsc --noEmit` (clean after each change) and a full `npm run build` (built in 17.89s, chunk-size warning only; no new i18n keys — still 343 per locale)
+
 ## 2026-12-19
 - a11y: global smooth scrolling (`scroll-smooth` on `<html>` plus CSS) ignored visitors who asked their OS for reduced motion; a `prefers-reduced-motion` media query now restores instant scrolling
 - seo: `index.html` had Open Graph tags but no canonical link or `og:url`, so crawlers and share previews had no declared primary URL; both now point at https://handofmercy.vercel.app/ (no new i18n keys — still 343 per locale)
