@@ -30,9 +30,29 @@ export function useCountUp({ end, duration = 2000, startOnView = true }: UseCoun
   const hasStarted = useRef(false);
 
   useEffect(() => {
+    let rafId = 0;
+
+    const animate = () => {
+      // Counting numbers are motion too: show the final value at once
+      // for visitors who asked their OS for reduced motion.
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        setCount(end);
+        return;
+      }
+      const startTime = performance.now();
+      const step = (currentTime: number) => {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        setCount(Math.floor(eased * end));
+        if (progress < 1) rafId = requestAnimationFrame(step);
+      };
+      rafId = requestAnimationFrame(step);
+    };
+
     if (!startOnView) {
       animate();
-      return;
+      return () => cancelAnimationFrame(rafId);
     }
 
     const observer = new IntersectionObserver(
@@ -46,20 +66,13 @@ export function useCountUp({ end, duration = 2000, startOnView = true }: UseCoun
     );
 
     if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [end, duration]);
-
-  function animate() {
-    const startTime = performance.now();
-    const step = (currentTime: number) => {
-      const elapsed = currentTime - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setCount(Math.floor(eased * end));
-      if (progress < 1) requestAnimationFrame(step);
+    return () => {
+      observer.disconnect();
+      // Stop a running count on unmount instead of setting state on an
+      // unmounted component until the animation would have finished.
+      cancelAnimationFrame(rafId);
     };
-    requestAnimationFrame(step);
-  }
+  }, [end, duration, startOnView]);
 
   return { count, ref };
 }
