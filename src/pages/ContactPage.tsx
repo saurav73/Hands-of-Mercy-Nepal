@@ -30,12 +30,20 @@ export function ContactPage() {
     if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = t.contactValidEmail;
     if (!form.message.trim() || form.message.trim().length < 10) e.message = t.contactMinLength;
     setErrors(e);
-    return Object.keys(e).length === 0;
+    return e;
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!validate()) return;
+    const validationErrors = validate();
+    if (Object.keys(validationErrors).length > 0) {
+      // Move focus to the first invalid field so keyboard and
+      // screen-reader users land on its aria-describedby error instead
+      // of staying on the submit button with no cue anything failed.
+      const firstInvalid = ['name', 'email', 'message'].find((field) => validationErrors[field]);
+      if (firstInvalid) document.getElementById(`contact-${firstInvalid}`)?.focus();
+      return;
+    }
     setSending(true);
     setTimeout(() => { setSending(false); setSent(true); setForm({ name: '', email: '', subject: 'general', message: '' }); }, 1500);
   };
