@@ -1,17 +1,14 @@
 /**
- * App entry point: mounts the root component inside StrictMode on #root,
- * wrapped in the language provider for site-wide EN/NE translations.
+ * App entry point: mounts the root component inside StrictMode on #root.
+ * LanguageProvider lives in App.tsx, so it is not repeated here.
  */
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
-import { LanguageProvider } from './contexts/LanguageContext';
 import './index.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <LanguageProvider>
-      <App />
-    </LanguageProvider>
+    <App />
   </React.StrictMode>
 );

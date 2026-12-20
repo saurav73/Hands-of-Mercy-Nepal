@@ -1,5 +1,5 @@
 /**
- * Application root: BrowserRouter wrapped in the LanguageProvider, with
+ * Application root: BrowserRouter wrapping the LanguageProvider, with
  * PageLayout (navbar + footer chrome) around every route and a catch-all
  * NotFoundPage for unknown URLs.
  */

@@ -85,7 +85,7 @@ src/
   hooks/        # useCountUp (animated stat counters)
   utils/        # cn() class-name helper
   types/        # shared TypeScript types
-  main.tsx      # app entry point: mounts `App` in StrictMode inside `LanguageProvider`
+  main.tsx      # app entry point: mounts `App` in StrictMode (`LanguageProvider` is in App.tsx)
   index.css     # Tailwind directives + global styles (Plus Jakarta Sans, smooth scroll)
 ```
 
