@@ -134,10 +134,8 @@ export function GalleryPage() {
           <div className="text-center">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold mb-4 tracking-tight">{t.galleryCtaTitle}</h2>
             <p className="text-muted mb-8 max-w-xl mx-auto text-lg">{t.galleryCtaDesc}</p>
-            <Link to="/contact">
-              <button className="inline-flex items-center gap-2 px-8 py-4 bg-ink text-white text-sm font-medium rounded-full hover:bg-ink/90 transition-all">
-                {t.galleryCtaButton} <ArrowRight className="h-4 w-4" />
-              </button>
+            <Link to="/contact" className="inline-flex items-center gap-2 px-8 py-4 bg-ink text-white text-sm font-medium rounded-full hover:bg-ink/90 transition-all">
+              {t.galleryCtaButton} <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </Container>

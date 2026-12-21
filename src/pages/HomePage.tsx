@@ -53,15 +53,11 @@ export function HomePage() {
               </motion.p>
               <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.3 }}
                 className="mt-10 flex flex-wrap gap-4">
-                <Link to="/get-involved">
-                  <button className="group inline-flex items-center gap-2 px-7 py-3.5 bg-ink text-white text-sm font-medium rounded-full hover:bg-ink/90 transition-all">
-                    {t.heroCta1} <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
-                  </button>
+                <Link to="/get-involved" className="group inline-flex items-center gap-2 px-7 py-3.5 bg-ink text-white text-sm font-medium rounded-full hover:bg-ink/90 transition-all">
+                  {t.heroCta1} <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
                 </Link>
-                <Link to="/education">
-                  <button className="inline-flex items-center gap-2 px-7 py-3.5 text-sm font-medium rounded-full border border-line hover:bg-bg transition-all">
-                    {t.heroCta2}
-                  </button>
+                <Link to="/education" className="inline-flex items-center gap-2 px-7 py-3.5 text-sm font-medium rounded-full border border-line hover:bg-bg transition-all">
+                  {t.heroCta2}
                 </Link>
               </motion.div>
             </div>
@@ -183,15 +179,11 @@ export function HomePage() {
                 {t.homeCommunityDesc}
               </p>
               <div className="mt-8 flex gap-4">
-                <Link to="/about">
-                  <button className="inline-flex items-center gap-2 px-6 py-3 bg-ink text-white text-sm font-medium rounded-full hover:bg-ink/90 transition-all">
-                    {t.homeLearnMore} <ArrowRight className="h-4 w-4" />
-                  </button>
+                <Link to="/about" className="inline-flex items-center gap-2 px-6 py-3 bg-ink text-white text-sm font-medium rounded-full hover:bg-ink/90 transition-all">
+                  {t.homeLearnMore} <ArrowRight className="h-4 w-4" />
                 </Link>
-                <Link to="/contact">
-                  <button className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium rounded-full border border-line hover:bg-bg transition-all">
-                    {t.navContact}
-                  </button>
+                <Link to="/contact" className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium rounded-full border border-line hover:bg-bg transition-all">
+                  {t.navContact}
                 </Link>
               </div>
             </ScrollReveal>
@@ -246,14 +238,10 @@ export function HomePage() {
             </ScrollReveal>
             <ScrollReveal delay={0.2}>
               <div className="mt-10 flex flex-wrap justify-center gap-4">
-                <Link to="/get-involved">
-                  <button className="group inline-flex items-center gap-2 px-8 py-4 bg-ink text-white text-sm font-medium rounded-full hover:bg-ink/90 transition-all">
-                    {t.heroCta1} <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
-                  </button>
+                <Link to="/get-involved" className="group inline-flex items-center gap-2 px-8 py-4 bg-ink text-white text-sm font-medium rounded-full hover:bg-ink/90 transition-all">
+                  {t.heroCta1} <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
                 </Link>
-                <Link to="/contact">
-                  <button className="inline-flex items-center gap-2 px-8 py-4 text-sm font-medium rounded-full border border-line hover:bg-bg transition-all">{t.ctaContactUs}</button>
-                </Link>
+                <Link to="/contact" className="inline-flex items-center gap-2 px-8 py-4 text-sm font-medium rounded-full border border-line hover:bg-bg transition-all">{t.ctaContactUs}</Link>
               </div>
             </ScrollReveal>
           </div>

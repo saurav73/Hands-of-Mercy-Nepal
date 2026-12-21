@@ -29,16 +29,12 @@ export function CtaSection({ title, description, ctaLabel, ctaHref, secondaryLab
           </ScrollReveal>
           <ScrollReveal delay={0.2}>
             <div className="mt-10 flex flex-wrap justify-center gap-4">
-              <Link to={ctaHref}>
-                <button className="group inline-flex items-center gap-2 px-8 py-4 bg-ink text-white text-sm font-medium rounded-full hover:bg-ink/90 transition-all">
-                  {ctaLabel} <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
-                </button>
+              <Link to={ctaHref} className="group inline-flex items-center gap-2 px-8 py-4 bg-ink text-white text-sm font-medium rounded-full hover:bg-ink/90 transition-all">
+                {ctaLabel} <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
               </Link>
               {secondaryLabel && secondaryHref && (
-                <Link to={secondaryHref}>
-                  <button className="inline-flex items-center gap-2 px-8 py-4 text-sm font-medium rounded-full border border-line hover:bg-bg transition-all">
-                    {secondaryLabel}
-                  </button>
+                <Link to={secondaryHref} className="inline-flex items-center gap-2 px-8 py-4 text-sm font-medium rounded-full border border-line hover:bg-bg transition-all">
+                  {secondaryLabel}
                 </Link>
               )}
             </div>

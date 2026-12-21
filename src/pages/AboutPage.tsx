@@ -41,15 +41,11 @@ export function AboutPage() {
               <p className="mt-4 text-muted leading-relaxed max-w-xl">{t.aboutP1}</p>
               <p className="mt-3 text-muted leading-relaxed max-w-xl">{t.aboutP2}</p>
               <div className="mt-8 flex gap-4">
-                <Link to="/education">
-                  <button className="inline-flex items-center gap-2 px-6 py-3 bg-ink text-white text-sm font-medium rounded-full hover:bg-ink/90 transition-all">
-                    {t.eduModalExplore} <ArrowRight className="h-4 w-4" />
-                  </button>
+                <Link to="/education" className="inline-flex items-center gap-2 px-6 py-3 bg-ink text-white text-sm font-medium rounded-full hover:bg-ink/90 transition-all">
+                  {t.eduModalExplore} <ArrowRight className="h-4 w-4" />
                 </Link>
-                <Link to="/contact">
-                  <button className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium rounded-full border border-line hover:bg-bg transition-all">
-                    {t.ctaContactUs}
-                  </button>
+                <Link to="/contact" className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium rounded-full border border-line hover:bg-bg transition-all">
+                  {t.ctaContactUs}
                 </Link>
               </div>
             </div>
@@ -178,10 +174,8 @@ export function AboutPage() {
           <div className="text-center">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold mb-4 tracking-tight">{t.aboutCtaTitle}</h2>
             <p className="text-muted mb-8 max-w-xl mx-auto text-lg">{t.aboutCtaDesc}</p>
-            <Link to="/get-involved">
-              <button className="inline-flex items-center gap-2 px-8 py-4 bg-ink text-white text-sm font-medium rounded-full hover:bg-ink/90 transition-all">
-                {t.navGetInvolved} <ArrowRight className="h-4 w-4" />
-              </button>
+            <Link to="/get-involved" className="inline-flex items-center gap-2 px-8 py-4 bg-ink text-white text-sm font-medium rounded-full hover:bg-ink/90 transition-all">
+              {t.navGetInvolved} <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </Container>

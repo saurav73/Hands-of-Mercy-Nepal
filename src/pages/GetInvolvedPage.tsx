@@ -66,10 +66,8 @@ export function GetInvolvedPage() {
                   </div>
                   <h3 className="text-xl font-semibold text-ink mb-2">{item.title}</h3>
                   <p className="text-[15px] text-muted leading-relaxed mb-5">{item.desc}</p>
-                  <Link to="/contact">
-                    <button className="text-sm font-medium text-ink hover:gap-2 inline-flex items-center gap-1 transition-all">
-                      {t.ctaContactUs} <ArrowRight className="h-4 w-4" />
-                    </button>
+                  <Link to="/contact" className="text-sm font-medium text-ink hover:gap-2 inline-flex items-center gap-1 transition-all">
+                    {t.ctaContactUs} <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
               </ScrollReveal>
@@ -122,10 +120,8 @@ export function GetInvolvedPage() {
           <div className="text-center">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold mb-4 tracking-tight">{t.getInvolvedCtaTitle}</h2>
             <p className="text-muted mb-8 max-w-xl mx-auto text-lg">{t.getInvolvedCtaDesc}</p>
-            <Link to="/contact">
-              <button className="inline-flex items-center gap-2 px-8 py-4 bg-ink text-white text-sm font-medium rounded-full hover:bg-ink/90 transition-all">
-                {t.getInvolved1Cta} <ArrowRight className="h-4 w-4" />
-              </button>
+            <Link to="/contact" className="inline-flex items-center gap-2 px-8 py-4 bg-ink text-white text-sm font-medium rounded-full hover:bg-ink/90 transition-all">
+              {t.getInvolved1Cta} <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </Container>
