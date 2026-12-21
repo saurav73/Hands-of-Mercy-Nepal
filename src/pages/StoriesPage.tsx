@@ -45,7 +45,7 @@ export function StoriesPage() {
             {stories.map((story, i) => (
               <ScrollReveal key={i} delay={i * 0.1}>
                 <article
-                  className="group bg-white rounded-3xl border border-line p-7 hover:shadow-card transition-all duration-300 cursor-pointer h-full flex flex-col"
+                  className="group bg-white rounded-3xl border border-line p-7 hover:shadow-card transition-all duration-300 cursor-pointer h-full flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
                   onClick={() => setSel(i)}
                   role="button"
                   tabIndex={0}
@@ -69,9 +69,9 @@ export function StoriesPage() {
                         <p className="text-xs text-faint">{story.role}</p>
                       </div>
                     </div>
-                    <button className="text-xs font-medium text-ink hover:gap-2 inline-flex items-center gap-1 transition-all">
+                    <span aria-hidden="true" className="text-xs font-medium text-ink group-hover:gap-2 inline-flex items-center gap-1 transition-all">
                       {t.storiesReadMore} <ArrowRight className="h-3.5 w-3.5" />
-                    </button>
+                    </span>
                   </div>
                 </article>
               </ScrollReveal>
