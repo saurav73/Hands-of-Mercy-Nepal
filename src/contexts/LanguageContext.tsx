@@ -15,14 +15,32 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | null>(null);
 
+const LANG_STORAGE_KEY = 'hands-of-mercy-lang';
+
+function storedLang(): Lang {
+  try {
+    // A returning visitor who switched to Nepali should not be reset to
+    // English on every reload; anything unexpected falls back to English.
+    return window.localStorage.getItem(LANG_STORAGE_KEY) === 'ne' ? 'ne' : 'en';
+  } catch {
+    return 'en';
+  }
+}
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>('en');
+  const [lang, setLang] = useState<Lang>(storedLang);
   const toggleLang = () => setLang((prev) => (prev === 'en' ? 'ne' : 'en'));
 
   // Keep <html lang> in sync so screen readers pronounce Nepali copy with
   // Nepali rules instead of reading Devanagari as English.
   useEffect(() => {
     document.documentElement.lang = lang;
+    try {
+      window.localStorage.setItem(LANG_STORAGE_KEY, lang);
+    } catch {
+      // Storage can be unavailable (private mode); language still works
+      // for the current visit.
+    }
   }, [lang]);
 
   const value: LanguageContextType = {
