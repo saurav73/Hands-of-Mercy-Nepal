@@ -1,5 +1,11 @@
 # Changelog — Hand of Mercy Nepal
 
+## 2026-12-21
+- a11y: every CTA nested a `<button>` inside a router `<Link>` (19 spots across the pages and `CtaSection`), so each call to action was two nested interactive elements with two tab stops; the link now carries the button styling directly and is the single interactive element
+- a11y: story cards are `role="button"` but contained a handler-less "Read more" `<button>`, adding a dead second tab stop inside each card, and the card itself showed no focus ring; the label is now a visual span and the card gets the same focus-visible ring as the gallery tiles
+- fix: the EN/NE choice lived only in state, so switching to Nepali reset to English on every reload; the choice is now stored in `localStorage` (guarded for private mode, unexpected values fall back to English) and restored on load
+- Verified with `tsc --noEmit` (clean after each change) and a full `npm run build` (built in 20.48s, chunk-size warning only; no new i18n keys — still 343 per locale)
+
 ## 2026-12-20
 - fix: `main.tsx` and `App.tsx` each mounted a `LanguageProvider`, so the app ran with two nested language states and the outer one was dead; the entry point now mounts `App` directly (the single provider stays in `App.tsx`) and the README structure note matches
 - a11y: a failed Contact submit left focus on the submit button with no cue which field failed; focus now moves to the first invalid field so its translated, `aria-describedby`-linked error is announced
