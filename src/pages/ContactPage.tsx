@@ -24,6 +24,19 @@ export function ContactPage() {
   const [sent, setSent] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
+  // Editing a field clears its error at once; otherwise a corrected
+  // field stayed aria-invalid (red border, stale error text) until the
+  // next submit re-ran validation.
+  const updateField = (field: 'name' | 'email' | 'subject' | 'message', value: string) => {
+    setForm((prev) => ({ ...prev, [field]: value }));
+    setErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+  };
+
   const validate = () => {
     const e: Record<string, string> = {};
     if (!form.name.trim()) e.name = t.contactRequired;
@@ -116,14 +129,14 @@ export function ContactPage() {
                       <div className="grid sm:grid-cols-2 gap-4">
                         <div>
                           <label htmlFor="contact-name" className="block text-xs font-semibold text-faint mb-1.5">{t.contactName}</label>
-                          <input id="contact-name" name="name" autoComplete="name" aria-required="true" aria-invalid={!!errors.name} aria-describedby={errors.name ? 'contact-name-error' : undefined} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })}
+                          <input id="contact-name" name="name" autoComplete="name" aria-required="true" aria-invalid={!!errors.name} aria-describedby={errors.name ? 'contact-name-error' : undefined} value={form.name} onChange={(e) => updateField('name', e.target.value)}
                             className={`w-full px-4 py-3 rounded-2xl border text-sm outline-none transition-colors ${errors.name ? 'border-red-300 bg-red-50/50' : 'border-line bg-bg focus:border-ink focus:bg-white'}`}
                             placeholder={t.contactNamePlaceholder} />
                           {errors.name && <p id="contact-name-error" className="text-xs text-red-500 mt-1">{errors.name}</p>}
                         </div>
                         <div>
                           <label htmlFor="contact-email" className="block text-xs font-semibold text-faint mb-1.5">{t.contactEmail}</label>
-                          <input id="contact-email" name="email" type="email" autoComplete="email" aria-required="true" aria-invalid={!!errors.email} aria-describedby={errors.email ? 'contact-email-error' : undefined} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })}
+                          <input id="contact-email" name="email" type="email" autoComplete="email" aria-required="true" aria-invalid={!!errors.email} aria-describedby={errors.email ? 'contact-email-error' : undefined} value={form.email} onChange={(e) => updateField('email', e.target.value)}
                             className={`w-full px-4 py-3 rounded-2xl border text-sm outline-none transition-colors ${errors.email ? 'border-red-300 bg-red-50/50' : 'border-line bg-bg focus:border-ink focus:bg-white'}`}
                             placeholder={t.contactEmailPlaceholder} />
                           {errors.email && <p id="contact-email-error" className="text-xs text-red-500 mt-1">{errors.email}</p>}
@@ -131,7 +144,7 @@ export function ContactPage() {
                       </div>
                       <div>
                         <label htmlFor="contact-subject" className="block text-xs font-semibold text-faint mb-1.5">{t.contactSubject}</label>
-                        <select id="contact-subject" name="subject" value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })}
+                        <select id="contact-subject" name="subject" value={form.subject} onChange={(e) => updateField('subject', e.target.value)}
                           className="w-full px-4 py-3 rounded-2xl border border-line bg-bg text-sm outline-none focus:border-ink focus:bg-white transition-colors">
                           <option value="general">{t.contactSubjectGeneral}</option>
                           <option value="donate">{t.contactSubjectDonate}</option>
@@ -142,7 +155,7 @@ export function ContactPage() {
                       </div>
                       <div>
                         <label htmlFor="contact-message" className="block text-xs font-semibold text-faint mb-1.5">{t.contactMessage}</label>
-                        <textarea id="contact-message" name="message" rows={5} aria-required="true" aria-invalid={!!errors.message} aria-describedby={errors.message ? 'contact-message-error' : undefined} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })}
+                        <textarea id="contact-message" name="message" rows={5} aria-required="true" aria-invalid={!!errors.message} aria-describedby={errors.message ? 'contact-message-error' : undefined} value={form.message} onChange={(e) => updateField('message', e.target.value)}
                           className={`w-full px-4 py-3 rounded-2xl border text-sm outline-none transition-colors resize-none ${errors.message ? 'border-red-300 bg-red-50/50' : 'border-line bg-bg focus:border-ink focus:bg-white'}`}
                           placeholder={t.contactMessagePlaceholder} />
                         {errors.message && <p id="contact-message-error" className="text-xs text-red-500 mt-1">{errors.message}</p>}
