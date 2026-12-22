@@ -1,5 +1,11 @@
 # Changelog — Hand of Mercy Nepal
 
+## 2026-12-22
+- a11y: the mobile menu drawer locked page scroll but never moved focus in, so keyboard focus stayed on the toggle behind the backdrop and Tab walked the page underneath; opening now focuses the close button, Tab/Shift+Tab cycle inside the drawer, closing via Escape/backdrop/close returns focus to the toggle (a route change still closes it without yanking focus to the header), and the toggle points at the drawer with `aria-controls`
+- fix: a Contact field corrected after a failed submit stayed `aria-invalid` with its stale error text and red border until the next submit; editing a field now clears its error immediately (all four fields go through one typed `updateField` helper)
+- a11y: each gallery tile announced its title three times (tile `aria-label`, image `alt`, and the hover overlay heading inside the `role="button"` tile) while the caption was never announced; the tile label now carries title plus caption once and the image/overlay are decorative, and the lightbox image no longer repeats the dialog's title a third time
+- Verified with `tsc --noEmit` (clean after each change) and a full `npm run build` (built in 14.29s, chunk-size warning only; no new i18n keys — still 343 per locale)
+
 ## 2026-12-21
 - a11y: every CTA nested a `<button>` inside a router `<Link>` (19 spots across the pages and `CtaSection`), so each call to action was two nested interactive elements with two tab stops; the link now carries the button styling directly and is the single interactive element
 - a11y: story cards are `role="button"` but contained a handler-less "Read more" `<button>`, adding a dead second tab stop inside each card, and the card itself showed no focus ring; the label is now a visual span and the card gets the same focus-visible ring as the gallery tiles
