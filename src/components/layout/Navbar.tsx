@@ -2,7 +2,7 @@
  * Site header: sticky animated navbar with route links, the EN/NE language
  * toggle, active-route highlighting, and an animated mobile menu.
  */
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Globe, ArrowRight } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
@@ -16,6 +16,17 @@ export function Navbar() {
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const mobileToggleRef = useRef<HTMLButtonElement>(null);
+  const mobileCloseRef = useRef<HTMLButtonElement>(null);
+  const mobilePanelRef = useRef<HTMLDivElement>(null);
+
+  // Closing via Escape, the backdrop, or the close button should hand
+  // focus back to the toggle that opened the drawer; a route change
+  // closes it too (below) but must not yank focus back to the header.
+  const closeMobile = () => {
+    setMobileOpen(false);
+    mobileToggleRef.current?.focus();
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -25,8 +36,25 @@ export function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : '';
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setMobileOpen(false); };
-    if (mobileOpen) document.addEventListener('keydown', onKey);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeMobile();
+      if (e.key === 'Tab' && mobilePanelRef.current) {
+        // The drawer overlays the page (scroll is locked), so Tab must
+        // cycle inside it instead of walking the page underneath.
+        const focusable = mobilePanelRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled])');
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    };
+    if (mobileOpen) {
+      document.addEventListener('keydown', onKey);
+      // Land keyboard/screen-reader focus inside the drawer, not on the
+      // toggle behind the backdrop.
+      mobileCloseRef.current?.focus();
+    }
     return () => { document.body.style.overflow = ''; document.removeEventListener('keydown', onKey); };
   }, [mobileOpen]);
 
@@ -92,7 +120,7 @@ export function Navbar() {
             <button onClick={toggleLang} aria-label={t.navSwitchLanguage} className="p-2 text-muted hover:text-ink transition-colors">
               <Globe className="h-5 w-5" />
             </button>
-            <button onClick={() => setMobileOpen(!mobileOpen)} className="p-2 text-ink" aria-label={t.navToggleMenu} aria-expanded={mobileOpen}>
+            <button ref={mobileToggleRef} onClick={() => (mobileOpen ? closeMobile() : setMobileOpen(true))} className="p-2 text-ink" aria-label={t.navToggleMenu} aria-expanded={mobileOpen} aria-controls="mobile-menu">
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
@@ -103,13 +131,13 @@ export function Navbar() {
         {mobileOpen && (
           <>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/10 backdrop-blur-sm lg:hidden z-40" onClick={() => setMobileOpen(false)} />
-            <motion.div initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }}
+              className="fixed inset-0 bg-black/10 backdrop-blur-sm lg:hidden z-40" onClick={closeMobile} />
+            <motion.div ref={mobilePanelRef} id="mobile-menu" initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 30, stiffness: 300 }}
               className="fixed top-0 right-0 bottom-0 w-[280px] max-w-[85vw] bg-white shadow-xl z-50 lg:hidden">
               <div className="flex items-center justify-between p-5 border-b border-line">
                 <Logo size="sm" />
-                <button onClick={() => setMobileOpen(false)} className="p-2 text-ink" aria-label={t.navCloseMenu}>
+                <button ref={mobileCloseRef} onClick={closeMobile} className="p-2 text-ink" aria-label={t.navCloseMenu}>
                   <X className="h-5 w-5" />
                 </button>
               </div>
