@@ -1,5 +1,11 @@
 # Changelog — Hand of Mercy Nepal
 
+## 2026-12-23
+- fix: the `Modal` open/close lifecycle shared an effect with the keydown listener, whose `onClose` dependency is a fresh closure on every parent re-render, so any re-render while a dialog was open ran the cleanup (focus restored to the opener, scroll unlocked) and then yanked focus back to the close button, stealing it from wherever the user had tabbed to inside; the lifecycle is now its own effect keyed on `isOpen` alone and only the listener re-subscribes
+- a11y: FAQ questions on Get Involved were plain buttons outside any heading and their panels were unlabelled divs, so heading navigation skipped the questions and the open answer had no programmatic name; each toggle is now heading-wrapped with an `id`, and the panel is a `role="region"` labelled by its question (chevron marked decorative)
+- fix: only the Contact submit button was disabled while sending, so the fields stayed editable during the send and anything typed then was silently wiped when the form reset on success; all four fields are now disabled while sending and the form carries `aria-busy`
+- Verified with `tsc --noEmit` (clean after each change) and a full `npm run build` (built in 28.27s, chunk-size warning only; no new i18n keys — still 343 per locale)
+
 ## 2026-12-22
 - a11y: the mobile menu drawer locked page scroll but never moved focus in, so keyboard focus stayed on the toggle behind the backdrop and Tab walked the page underneath; opening now focuses the close button, Tab/Shift+Tab cycle inside the drawer, closing via Escape/backdrop/close returns focus to the toggle (a route change still closes it without yanking focus to the header), and the toggle points at the drawer with `aria-controls`
 - fix: a Contact field corrected after a failed submit stayed `aria-invalid` with its stale error text and red border until the next submit; editing a field now clears its error immediately (all four fields go through one typed `updateField` helper)
