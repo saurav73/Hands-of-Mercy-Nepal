@@ -47,24 +47,28 @@ export function Modal({ isOpen, onClose, title, children, className }: ModalProp
     [onClose]
   );
 
+  // Open/close lifecycle only, keyed on isOpen alone: onClose is a fresh
+  // closure on every parent re-render, so folding this into the keydown
+  // effect below made its cleanup restore focus to the opener (and the
+  // re-run yank it back to the close button) on any re-render while open,
+  // stealing focus from wherever the user had tabbed to inside.
   useEffect(() => {
-    if (isOpen) {
-      // Only capture the opener once: onClose is a fresh closure on parent
-      // re-renders, which re-runs this effect while the dialog is open.
-      if (!panelRef.current?.contains(document.activeElement)) {
-        previousActiveElement.current = document.activeElement as HTMLElement;
-      }
-      document.addEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'hidden';
-      // Move focus into the dialog (its close button) so keyboard and
-      // screen-reader users land inside it, not on the page behind it.
-      panelRef.current?.querySelector<HTMLElement>('button')?.focus();
-    }
+    if (!isOpen) return;
+    previousActiveElement.current = document.activeElement as HTMLElement;
+    document.body.style.overflow = 'hidden';
+    // Move focus into the dialog (its close button) so keyboard and
+    // screen-reader users land inside it, not on the page behind it.
+    panelRef.current?.querySelector<HTMLElement>('button')?.focus();
     return () => {
-      document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = '';
       previousActiveElement.current?.focus();
     };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, handleKeyDown]);
 
   return (
