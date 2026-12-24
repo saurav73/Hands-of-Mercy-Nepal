@@ -1,5 +1,11 @@
 # Changelog — Hand of Mercy Nepal
 
+## 2026-12-24
+- fix: the Contact form's simulated-send `setTimeout` was never stored or cleared, so navigating away mid-send fired state updates on the unmounted page, and a duplicate submit event could start a second timer racing the first one's reset; the timer is now kept in a ref, cleared on unmount, and duplicate submits while sending are ignored
+- fix: the Navbar's `scrolled` state only updated on scroll events, so a reload with restored scroll (or a `#main-content` anchor) left the header transparent over page content until the visitor scrolled; the scroll check now also runs once on mount
+- a11y: gallery lightbox prev/next kept focus on its button while the photo, title, caption, and counter changed silently, so screen-reader users heard nothing on navigation; the caption block is now an `aria-live="polite"` region
+- Verified with `tsc --noEmit` (clean after each change) and a full `npm run build` (built in 13.95s, chunk-size warning only; no new i18n keys — still 343 per locale, full EN/NE parity)
+
 ## 2026-12-23
 - fix: the `Modal` open/close lifecycle shared an effect with the keydown listener, whose `onClose` dependency is a fresh closure on every parent re-render, so any re-render while a dialog was open ran the cleanup (focus restored to the opener, scroll unlocked) and then yanked focus back to the close button, stealing it from wherever the user had tabbed to inside; the lifecycle is now its own effect keyed on `isOpen` alone and only the listener re-subscribes
 - a11y: FAQ questions on Get Involved were plain buttons outside any heading and their panels were unlabelled divs, so heading navigation skipped the questions and the open answer had no programmatic name; each toggle is now heading-wrapped with an `id`, and the panel is a `role="region"` labelled by its question (chevron marked decorative)
