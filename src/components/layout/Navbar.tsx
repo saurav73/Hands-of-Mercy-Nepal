@@ -30,6 +30,11 @@ export function Navbar() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
+    // Sync once on mount: a reload with restored scroll (or a
+    // #main-content anchor) starts scrolled, but no scroll event fires
+    // until the visitor moves, leaving the header transparent over
+    // page content.
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
