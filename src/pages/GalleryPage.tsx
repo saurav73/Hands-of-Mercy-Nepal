@@ -153,7 +153,10 @@ export function GalleryPage() {
             <motion.div key={lightbox} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}
               className="max-w-4xl max-h-[85vh] w-full mx-8" onClick={(e) => e.stopPropagation()}>
               <img src={filtered[lightbox].imageUrl} alt="" aria-hidden="true" className="w-full h-full object-contain rounded-3xl" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
-              <div className="mt-4 text-center">
+              {/* Polite live region: prev/next keeps focus on its button,
+                  so without this a screen reader hears nothing when the
+                  photo (and its title/caption/counter) changes. */}
+              <div className="mt-4 text-center" aria-live="polite">
                 <h4 className="text-white font-semibold">{filtered[lightbox].title}</h4>
                 <p className="text-white/50 text-sm mt-1">{filtered[lightbox].caption}</p>
                 <p className="text-white/30 text-xs mt-1">{lightbox + 1} / {filtered.length}</p>
