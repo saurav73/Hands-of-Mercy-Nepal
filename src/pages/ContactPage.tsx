@@ -2,7 +2,7 @@
  * Contact page: contact details, form, and the Contact3D envelope hero
  * scene.
  */
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Mail, Phone, MapPin, Clock, ArrowRight, CheckCircle } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
@@ -23,6 +23,13 @@ export function ContactPage() {
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const sendTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Cancel a pending "sent" transition on unmount so navigating away
+  // mid-send does not set state on an unmounted page.
+  useEffect(() => () => {
+    if (sendTimer.current) clearTimeout(sendTimer.current);
+  }, []);
 
   // Editing a field clears its error at once; otherwise a corrected
   // field stayed aria-invalid (red border, stale error text) until the
@@ -48,6 +55,9 @@ export function ContactPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    // Ignore duplicate submit events while a send is already in flight,
+    // so a second timer cannot race the first one's reset.
+    if (sending) return;
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       // Move focus to the first invalid field so keyboard and
@@ -58,7 +68,7 @@ export function ContactPage() {
       return;
     }
     setSending(true);
-    setTimeout(() => { setSending(false); setSent(true); setForm({ name: '', email: '', subject: 'general', message: '' }); }, 1500);
+    sendTimer.current = setTimeout(() => { setSending(false); setSent(true); setForm({ name: '', email: '', subject: 'general', message: '' }); }, 1500);
   };
 
   return (
