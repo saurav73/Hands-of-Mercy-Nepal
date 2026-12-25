@@ -63,6 +63,20 @@ export function Navbar() {
     return () => { document.body.style.overflow = ''; document.removeEventListener('keydown', onKey); };
   }, [mobileOpen]);
 
+  // The drawer and its toggle are lg:hidden, but the scroll lock above
+  // is not: widening the window (or rotating a tablet) past the lg
+  // breakpoint with the menu open hid the drawer while leaving the page
+  // unscrollable with no visible way to close it. Close on crossing to
+  // desktop; plain setMobileOpen, not closeMobile, so focus is not
+  // yanked to the now-hidden toggle.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const onChange = (e: MediaQueryListEvent) => { if (e.matches) setMobileOpen(false); };
+    desktop.addEventListener('change', onChange);
+    return () => desktop.removeEventListener('change', onChange);
+  }, [mobileOpen]);
+
   useEffect(() => {
     setMobileOpen(false);
     // Instant, not smooth: a route change should land at the top of the new
