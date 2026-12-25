@@ -1,5 +1,11 @@
 # Changelog — Hand of Mercy Nepal
 
+## 2026-12-25
+- fix: the mobile menu drawer and its toggle are `lg:hidden` but the body scroll lock was not, so widening the window (or rotating a tablet) past the lg breakpoint with the menu open hid the drawer while leaving the page unscrollable with no visible way to close it; crossing to desktop width now closes the menu (without yanking focus to the hidden toggle)
+- a11y: the Home and Impact stat counters render a number that changes every animation frame, so a screen reader browsing mid-animation read out an intermediate count instead of the stat; the animated number is now `aria-hidden` and the final value is exposed once via `sr-only` text (non-numeric Impact values unchanged)
+- a11y: the global focus-visible outline covered only links and buttons, while the Contact form fields carry `outline-none` with just a border-color change on focus (and no visible change at all in the error state), so keyboard focus was nearly invisible there; inputs, selects, and textareas now get the same 2px outline
+- Verified with `tsc --noEmit` (clean after each change) and a full `npm run build` (built in 18.84s, chunk-size warning only; no new i18n keys — still 343 per locale, full EN/NE parity)
+
 ## 2026-12-24
 - fix: the Contact form's simulated-send `setTimeout` was never stored or cleared, so navigating away mid-send fired state updates on the unmounted page, and a duplicate submit event could start a second timer racing the first one's reset; the timer is now kept in a ref, cleared on unmount, and duplicate submits while sending are ignored
 - fix: the Navbar's `scrolled` state only updated on scroll events, so a reload with restored scroll (or a `#main-content` anchor) left the header transparent over page content until the visitor scrolled; the scroll check now also runs once on mount
