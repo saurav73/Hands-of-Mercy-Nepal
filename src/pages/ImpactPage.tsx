@@ -19,8 +19,15 @@ function StatCard({ stat, label, desc, icon: Icon }: { stat: typeof IMPACT_STATS
       <div className="w-10 h-10 rounded-2xl bg-bg flex items-center justify-center mb-4">
         <Icon className="h-5 w-5 text-ink" />
       </div>
+      {/* Same as the Home counters: the per-frame animated number is
+          decorative for assistive tech, which gets the final value. */}
       <div className="text-4xl md:text-5xl font-semibold text-ink mb-2">
-        {stat.numericTarget ? <>{count}<span className="text-faint">{stat.suffix || ''}</span></> : stat.value}
+        {stat.numericTarget ? (
+          <>
+            <span aria-hidden="true">{count}<span className="text-faint">{stat.suffix || ''}</span></span>
+            <span className="sr-only">{stat.numericTarget}{stat.suffix || ''}</span>
+          </>
+        ) : stat.value}
       </div>
       <h3 className="font-medium text-ink mb-1">{label}</h3>
       <p className="text-sm text-muted">{desc}</p>

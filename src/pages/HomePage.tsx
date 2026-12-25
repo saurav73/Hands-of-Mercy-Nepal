@@ -17,9 +17,13 @@ function Counter({ end, suffix, label }: { end: number; suffix: string; label: s
   const { count, ref } = useCountUp({ end, duration: 2000 });
   return (
     <div ref={ref} className="text-center p-6 rounded-3xl bg-white border border-line">
-      <div className="text-4xl md:text-5xl font-semibold tracking-tight">
+      {/* The animated number changes every frame; hide it from assistive
+          tech and expose the final value once, so a screen reader does
+          not read out an intermediate count. */}
+      <div aria-hidden="true" className="text-4xl md:text-5xl font-semibold tracking-tight">
         {count}<span className="text-faint">{suffix}</span>
       </div>
+      <span className="sr-only">{end}{suffix}</span>
       <div className="text-xs text-faint mt-2 tracking-widest uppercase">{label}</div>
     </div>
   );
