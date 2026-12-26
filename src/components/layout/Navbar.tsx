@@ -77,7 +77,13 @@ export function Navbar() {
     return () => desktop.removeEventListener('change', onChange);
   }, [mobileOpen]);
 
+  const previousPathname = useRef(location.pathname);
   useEffect(() => {
+    // Skip the initial mount: this effect also fires on first load, where
+    // scrolling to the top would defeat the browser's scroll restoration
+    // on refresh/back-forward and ignore a #main-content anchor in the URL.
+    if (previousPathname.current === location.pathname) return;
+    previousPathname.current = location.pathname;
     setMobileOpen(false);
     // Instant, not smooth: a route change should land at the top of the new
     // page, not animate past the whole previous page height. 'instant'
