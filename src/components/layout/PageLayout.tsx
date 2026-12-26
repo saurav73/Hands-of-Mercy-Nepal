@@ -41,7 +41,11 @@ export function PageLayout() {
         {t.skipToContent}
       </a>
       <Navbar />
-      <main id="main-content">
+      {/* tabIndex -1: without it the skip link only scrolls in some
+          browsers (WebKit does not move focus to a non-focusable anchor
+          target), so the next Tab press resumes from the header instead
+          of the main content the link promised to skip to. */}
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <Outlet />
       </main>
       <Footer />
