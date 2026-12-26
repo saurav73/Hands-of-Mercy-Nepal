@@ -1,5 +1,11 @@
 # Changelog — Hand of Mercy Nepal
 
+## 2026-12-26
+- fix: the Navbar's route-change effect also fired on initial mount, so every first load scrolled to the top — defeating the browser's scroll restoration on refresh/back-forward and ignoring a `#main-content` anchor in the URL; the scroll-to-top (and mobile-menu close) now runs only when the pathname actually changes
+- a11y: the skip-to-content link pointed at a non-focusable `<main>`, so in WebKit activating it only scrolled and the next Tab press resumed from the header instead of the content; `<main>` is now `tabIndex={-1}` (with the focus outline suppressed) so focus really moves
+- fix: Contact validation trimmed the email for the empty check but ran the address regex on the raw value, so a pasted/autofilled address with a stray leading or trailing space was rejected as invalid; the trimmed address is now what gets validated
+- Verified with `tsc --noEmit` (clean after each change) and a full `npm run build` (built in 20.58s, chunk-size warning only; no new i18n keys — still 343 per locale, full EN/NE parity)
+
 ## 2026-12-25
 - fix: the mobile menu drawer and its toggle are `lg:hidden` but the body scroll lock was not, so widening the window (or rotating a tablet) past the lg breakpoint with the menu open hid the drawer while leaving the page unscrollable with no visible way to close it; crossing to desktop width now closes the menu (without yanking focus to the hidden toggle)
 - a11y: the Home and Impact stat counters render a number that changes every animation frame, so a screen reader browsing mid-animation read out an intermediate count instead of the stat; the animated number is now `aria-hidden` and the final value is exposed once via `sr-only` text (non-numeric Impact values unchanged)
