@@ -47,7 +47,10 @@ export function ContactPage() {
   const validate = () => {
     const e: Record<string, string> = {};
     if (!form.name.trim()) e.name = t.contactRequired;
-    if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = t.contactValidEmail;
+    // Test the trimmed address: a pasted/autofilled email with a stray
+    // leading or trailing space is valid once trimmed (as name/message
+    // already assume), but the raw value failed the regex outright.
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) e.email = t.contactValidEmail;
     if (!form.message.trim() || form.message.trim().length < 10) e.message = t.contactMinLength;
     setErrors(e);
     return e;
