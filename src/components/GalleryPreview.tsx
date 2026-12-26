@@ -5,9 +5,9 @@ import play from '../assets/img/play.webp';
 import meal from '../assets/img/meal.webp';
 
 const previews = [
-  { src: painting, alt: 'Illustration of children drawing and painting' },
-  { src: play, alt: 'Illustration of children playing outdoors' },
-  { src: meal, alt: 'Illustration of children sharing a warm meal' },
+  { src: painting, alt: 'Photo of children drawing and painting' },
+  { src: play, alt: 'Photo of children playing outdoors' },
+  { src: meal, alt: 'Photo of children sharing a warm meal' },
 ];
 
 export default function GalleryPreview() {

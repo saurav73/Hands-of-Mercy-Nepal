@@ -41,7 +41,7 @@ export default function Involved() {
           <Reveal>
             <img
               src={boardImg}
-              alt="Illustration of a volunteer teaching children at a small chalkboard"
+              alt="Photo of a volunteer teaching children at a small chalkboard"
               loading="lazy"
               className="aspect-[4/3] w-full rounded-[2rem] border border-line object-cover"
             />

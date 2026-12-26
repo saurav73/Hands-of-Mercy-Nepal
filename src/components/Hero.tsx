@@ -63,7 +63,7 @@ export default function Hero() {
         <div className="mx-auto w-full max-w-[440px]">
           <img
             src={readingCircle}
-            alt="Illustration of children sitting in a reading circle with a volunteer"
+            alt="Photo of children sitting in a reading circle with a volunteer"
             className="aspect-[4/5] w-full rounded-[2rem] border border-line object-cover"
             loading="eager"
           />

@@ -106,7 +106,7 @@ function Lightbox({
       >
         <img
           src={shot.src}
-          alt={`Illustration: ${shot.title}. ${shot.caption}`}
+          alt={`Photo: ${shot.title}. ${shot.caption}`}
           className="max-h-[74vh] w-full rounded-2xl object-cover shadow-2xl"
         />
         <figcaption className="mt-4 flex items-baseline justify-between gap-4 text-paper">
@@ -184,7 +184,7 @@ export default function Gallery() {
               >
                 <img
                   src={s.src}
-                  alt={`Illustration: ${s.title}. ${s.caption}`}
+                  alt={`Photo: ${s.title}. ${s.caption}`}
                   loading="lazy"
                   className={`w-full object-cover transition-transform duration-500 group-hover:scale-[1.04] ${
                     s.span ? 'aspect-square lg:aspect-auto lg:h-full lg:min-h-[420px]' : 'aspect-square'
