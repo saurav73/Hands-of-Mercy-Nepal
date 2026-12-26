@@ -1,20 +1,10 @@
-name: CI
+name: CI/CD
 
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
-
-# NOTE (2026-10-24): the deploy-preview and deploy-production jobs were removed.
-# They were left over from the repo's initial commit and could never succeed:
-# no VERCEL_TOKEN secret is configured and no Vercel project is linked to this
-# repo, so every push to main ended in a failed "Deploy Production" run and a
-# failure email. The live site (handofmercy.vercel.app) is deployed separately
-# from local source via the Vercel CLI, and it is NOT touched by this workflow. If the repo is ever
-# synced to the live site's code and wired to a Vercel project, the deploy
-# jobs can be restored from git history (see commit "Remove broken deploy
-# jobs from CI").
 
 jobs:
   build:
@@ -38,3 +28,50 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  deploy-production:
+    name: Deploy Production (handofmercy.vercel.app)
+    runs-on: ubuntu-latest
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: 2deT3a8hxh6tkh4kAcRPE0o0
+      VERCEL_PROJECT_ID: prj_qwHXBa8byUcEexxpmayiEA9RtQSS
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check deploy token
+        id: token
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "VERCEL_TOKEN secret is not set. Skipping deploy to handofmercy.vercel.app."
+            echo "Add it in GitHub repo Settings > Secrets and variables > Actions."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node.js
+        if: steps.token.outputs.present == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install Vercel CLI
+        if: steps.token.outputs.present == 'true'
+        run: npm install --global vercel@latest
+
+      - name: Pull Vercel environment
+        if: steps.token.outputs.present == 'true'
+        run: vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+
+      - name: Build with Vercel
+        if: steps.token.outputs.present == 'true'
+        run: vercel build --prod --token="$VERCEL_TOKEN"
+
+      - name: Deploy to production
+        if: steps.token.outputs.present == 'true'
+        run: vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
