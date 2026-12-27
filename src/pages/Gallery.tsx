@@ -40,6 +40,7 @@ function Lightbox({
   onNext: () => void;
 }) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const shot = shots[index];
 
   const onKey = useCallback(
@@ -47,6 +48,20 @@ function Lightbox({
       if (e.key === 'Escape') onClose();
       else if (e.key === 'ArrowLeft') onPrev();
       else if (e.key === 'ArrowRight') onNext();
+      else if (e.key === 'Tab') {
+        // aria-modal promises the background is inert; keep Tab inside.
+        const focusables = dialogRef.current?.querySelectorAll<HTMLElement>('button');
+        if (!focusables || focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     },
     [onClose, onPrev, onNext],
   );
@@ -55,15 +70,18 @@ function Lightbox({
     document.addEventListener('keydown', onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    const opener = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
     return () => {
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = prev;
+      opener?.focus();
     };
   }, [onKey]);
 
   return (
     <div
+      ref={dialogRef}
       className="fixed inset-0 z-50 flex items-center justify-center bg-ink/90 p-4 backdrop-blur-sm sm:p-8"
       role="dialog"
       aria-modal="true"
