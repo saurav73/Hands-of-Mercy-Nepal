@@ -161,7 +161,7 @@ export default function Gallery() {
           </Reveal>
           <Reveal delay={140}>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-              Illustrations imagining daily life at Hands of Mercy — the tuition
+              Moments from a typical afternoon at Hands of Mercy — the tuition
               table, the reading circle, playtime, and the shared meal.
             </p>
           </Reveal>
@@ -205,8 +205,9 @@ export default function Gallery() {
 
         <Reveal className="mt-12 text-center">
           <p className="text-sm text-faint">
-            These are illustrations, not photographs. We&rsquo;ll share real photos
-            from our sessions here as the collection grows.
+            These are stock photographs illustrating our afternoons, not photos
+            of the children who come here. We&rsquo;ll share real photos from our
+            sessions here as the collection grows.
           </p>
         </Reveal>
       </section>
