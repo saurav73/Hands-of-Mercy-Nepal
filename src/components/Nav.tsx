@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { goHomeSection, type Route } from '../lib/router';
 
@@ -19,6 +19,24 @@ function Brand() {
 
 export default function Nav({ route }: { route: Route }) {
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  // Close the mobile menu on route change (e.g. tapping the brand).
+  useEffect(() => setOpen(false), [route]);
+
+  // Escape closes the mobile menu and returns focus to its toggle,
+  // matching the gallery lightbox behaviour.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
 
   const linkCls = (active: boolean) =>
     `relative py-1 transition-colors hover:text-ink ${
@@ -67,9 +85,11 @@ export default function Nav({ route }: { route: Route }) {
             <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
           </button>
           <button
+            ref={toggleRef}
             className="grid h-11 w-11 place-items-center rounded-full border border-line md:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
+            aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
           >
             {open ? <X className="h-5 w-5" strokeWidth={1.75} /> : <Menu className="h-5 w-5" strokeWidth={1.75} />}
@@ -79,6 +99,7 @@ export default function Nav({ route }: { route: Route }) {
 
       {open && (
         <nav
+          id="mobile-menu"
           className="border-t border-line bg-paper px-5 py-4 md:hidden"
           aria-label="Mobile"
         >
@@ -86,6 +107,7 @@ export default function Nav({ route }: { route: Route }) {
             <a
               href="#/"
               onClick={() => setOpen(false)}
+              aria-current={route === 'home' ? 'page' : undefined}
               className={`rounded-xl px-3 py-2.5 ${route === 'home' ? 'bg-cream font-semibold' : 'text-muted'}`}
             >
               Home
@@ -93,6 +115,7 @@ export default function Nav({ route }: { route: Route }) {
             <a
               href="#/gallery"
               onClick={() => setOpen(false)}
+              aria-current={route === 'gallery' ? 'page' : undefined}
               className={`rounded-xl px-3 py-2.5 ${route === 'gallery' ? 'bg-cream font-semibold' : 'text-muted'}`}
             >
               Gallery
