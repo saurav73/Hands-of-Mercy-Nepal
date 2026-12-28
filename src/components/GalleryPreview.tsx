@@ -22,7 +22,7 @@ export default function GalleryPreview() {
                 Glimpses of <em className="font-normal text-claydeep">daily life.</em>
               </>
             }
-            lede="Illustrations of our afternoons: learning, playing, and eating together."
+            lede="Stock photographs of afternoons like ours: learning, playing, and eating together."
           />
           <Reveal delay={120}>
             <a
