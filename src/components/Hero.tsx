@@ -66,6 +66,7 @@ export default function Hero() {
             alt="Photo of children sitting in a reading circle with a volunteer"
             className="aspect-[4/5] w-full rounded-[2rem] border border-line object-cover"
             loading="eager"
+            fetchPriority="high"
           />
         </div>
       </div>
