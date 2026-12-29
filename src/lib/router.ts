@@ -26,8 +26,11 @@ export function useRoute(): Route {
 
 /** Go to the home page and smooth-scroll to a section id. */
 export function goHomeSection(id: string) {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const scroll = () =>
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    document
+      .getElementById(id)
+      ?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
   if (parseRoute(window.location.hash) !== 'home') {
     window.location.hash = '#/';
     window.setTimeout(scroll, 140);

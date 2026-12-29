@@ -15,6 +15,12 @@
     color: #10233F;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
   ::selection {
     background: rgba(37, 99, 235, 0.22);
   }
