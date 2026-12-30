@@ -70,7 +70,7 @@ export default function Footer() {
 
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-5 py-6 text-xs text-faint sm:flex-row sm:px-8">
-          <p>© 2026 Hands of Mercy Nepal. All are welcome.</p>
+          <p>© {new Date().getFullYear()} Hands of Mercy Nepal. All are welcome.</p>
           <p>Made with care in Bungamati.</p>
         </div>
       </div>
