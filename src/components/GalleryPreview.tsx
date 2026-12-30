@@ -5,9 +5,21 @@ import play from '../assets/img/play.webp';
 import meal from '../assets/img/meal.webp';
 
 const previews = [
-  { src: painting, alt: 'Photo of children drawing and painting' },
-  { src: play, alt: 'Photo of children playing outdoors' },
-  { src: meal, alt: 'Photo of children sharing a warm meal' },
+  {
+    src: painting,
+    alt: 'Photo of children drawing and painting',
+    label: 'Open the gallery: children drawing and painting',
+  },
+  {
+    src: play,
+    alt: 'Photo of children playing outdoors',
+    label: 'Open the gallery: children playing outdoors',
+  },
+  {
+    src: meal,
+    alt: 'Photo of children sharing a warm meal',
+    label: 'Open the gallery: children sharing a warm meal',
+  },
 ];
 
 export default function GalleryPreview() {
@@ -41,7 +53,7 @@ export default function GalleryPreview() {
               <a
                 href="#/gallery"
                 className="block overflow-hidden rounded-2xl border border-line"
-                aria-label="Open the gallery"
+                aria-label={p.label}
               >
                 <img
                   src={p.src}
