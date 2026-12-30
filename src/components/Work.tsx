@@ -99,18 +99,20 @@ export default function Work() {
 
           <ol className="mt-12 grid gap-6 md:grid-cols-3 md:gap-8">
             {afternoon.map((step, i) => (
-              <Reveal key={step.title} delay={i * 110}>
-                <li className="h-full rounded-[1.75rem] border border-line bg-paper p-8">
-                  <span
-                    aria-hidden="true"
-                    className="font-serif text-5xl font-light leading-none text-clay/40"
-                  >
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <h3 className="mt-5 font-serif text-xl">{step.title}</h3>
-                  <p className="mt-2.5 text-base leading-relaxed text-muted">{step.text}</p>
-                </li>
-              </Reveal>
+              <li key={step.title} className="h-full">
+                <Reveal delay={i * 110} className="h-full">
+                  <div className="h-full rounded-[1.75rem] border border-line bg-paper p-8">
+                    <span
+                      aria-hidden="true"
+                      className="font-serif text-5xl font-light leading-none text-clay/40"
+                    >
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <h3 className="mt-5 font-serif text-xl">{step.title}</h3>
+                    <p className="mt-2.5 text-base leading-relaxed text-muted">{step.text}</p>
+                  </div>
+                </Reveal>
+              </li>
             ))}
           </ol>
 
