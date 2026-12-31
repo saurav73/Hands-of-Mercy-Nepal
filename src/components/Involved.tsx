@@ -36,7 +36,7 @@ const visitTips = [
 export default function Involved() {
   return (
     <>
-      <section id="about" className="scroll-mt-20 border-t border-line">
+      <section id="about" className="scroll-mt-20 border-t border-line focus:outline-none" tabIndex={-1}>
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-2 lg:gap-16">
           <Reveal>
             <img
@@ -81,7 +81,7 @@ export default function Involved() {
         </div>
       </section>
 
-      <section id="involved" className="scroll-mt-20 border-t border-line bg-cream/50">
+      <section id="involved" className="scroll-mt-20 border-t border-line bg-cream/50 focus:outline-none" tabIndex={-1}>
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
           <SectionHead
             eyebrow="How you can help"

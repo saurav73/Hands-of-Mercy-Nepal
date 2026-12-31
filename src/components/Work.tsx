@@ -46,7 +46,7 @@ const afternoon = [
 export default function Work() {
   return (
     <>
-      <section id="work" className="scroll-mt-20 border-t border-line">
+      <section id="work" className="scroll-mt-20 border-t border-line focus:outline-none" tabIndex={-1}>
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
           <SectionHead
             eyebrow="What we do"
@@ -89,7 +89,7 @@ export default function Work() {
       </section>
 
       {/* a day here */}
-      <section id="day" className="scroll-mt-20 border-t border-line bg-cream/50">
+      <section id="day" className="scroll-mt-20 border-t border-line bg-cream/50 focus:outline-none" tabIndex={-1}>
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
           <SectionHead
             eyebrow="A day here"

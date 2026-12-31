@@ -27,10 +27,14 @@ export function useRoute(): Route {
 /** Go to the home page and smooth-scroll to a section id. */
 export function goHomeSection(id: string) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const scroll = () =>
-    document
-      .getElementById(id)
-      ?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+  const scroll = () => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    // Move focus with the view, so keyboard and screen-reader users
+    // land on the section instead of tabbing on from the nav or footer.
+    el.focus({ preventScroll: true });
+    el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+  };
   if (parseRoute(window.location.hash) !== 'home') {
     window.location.hash = '#/';
     window.setTimeout(scroll, 140);
