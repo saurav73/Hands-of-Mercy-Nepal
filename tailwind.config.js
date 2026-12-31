@@ -15,7 +15,7 @@ export default {
         cream: '#EAF2FF',
         ink: '#10233F',
         muted: '#52657D',
-        faint: '#8296AE',
+        faint: '#586E88',
         line: '#D7E3F3',
         clay: '#2563EB',
         claydeep: '#1D4ED8',
