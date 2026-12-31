@@ -24,6 +24,17 @@ export default function Nav({ route }: { route: Route }) {
   // Close the mobile menu on route change (e.g. tapping the brand).
   useEffect(() => setOpen(false), [route]);
 
+  // The menu is hidden at desktop width, so close it there too;
+  // otherwise it reappears, still open, when the window narrows again.
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 768px)');
+    const onChange = (e: MediaQueryListEvent) => {
+      if (e.matches) setOpen(false);
+    };
+    desktop.addEventListener('change', onChange);
+    return () => desktop.removeEventListener('change', onChange);
+  }, []);
+
   // Escape closes the mobile menu and returns focus to its toggle,
   // matching the gallery lightbox behaviour.
   useEffect(() => {
