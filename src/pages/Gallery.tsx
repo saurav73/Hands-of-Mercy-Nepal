@@ -145,9 +145,9 @@ export default function Gallery() {
   const [active, setActive] = useState<number | null>(null);
 
   useEffect(() => {
-    document.title = 'Gallery — Hands of Mercy Nepal';
+    document.title = 'Gallery, Hands of Mercy Nepal';
     return () => {
-      document.title = 'Hands of Mercy Nepal — Free Tuition & Meals for Children in Bungamati';
+      document.title = 'Hands of Mercy Nepal, Free Tuition and Meals for Children in Bungamati';
     };
   }, []);
 
