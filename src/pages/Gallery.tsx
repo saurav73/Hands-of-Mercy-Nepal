@@ -211,8 +211,8 @@ export default function Gallery() {
                     s.span ? 'aspect-square lg:aspect-auto lg:h-full lg:min-h-[420px]' : 'aspect-square'
                   }`}
                 />
-                <span className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/0 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                <span className="absolute inset-x-0 bottom-0 translate-y-2 p-4 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                <span className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/0 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" />
+                <span className="absolute inset-x-0 bottom-0 translate-y-2 p-4 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
                   <span className="flex items-center justify-between gap-2">
                     <span className="font-serif text-lg leading-tight text-paper">{s.title}</span>
                     <Expand className="h-4 w-4 shrink-0 text-paper/80" strokeWidth={2} />
