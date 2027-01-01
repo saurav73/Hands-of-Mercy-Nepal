@@ -31,16 +31,16 @@ export default function Footer() {
 
         <nav aria-label="Explore">
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-faint">Explore</p>
-          <ul className="mt-4 space-y-2.5 text-sm">
+          <ul className="mt-3 space-y-0.5 text-sm">
             <li>
-              <a href="#/" className="inline-block py-1 text-muted transition-colors hover:text-claydeep">Home</a>
+              <a href="#/" className="inline-block py-2 text-muted transition-colors hover:text-claydeep">Home</a>
             </li>
             <li>
-              <a href="#/gallery" className="inline-block py-1 text-muted transition-colors hover:text-claydeep">Gallery</a>
+              <a href="#/gallery" className="inline-block py-2 text-muted transition-colors hover:text-claydeep">Gallery</a>
             </li>
             {explore.map((l) => (
               <li key={l.label}>
-                <button onClick={l.action} className="py-1 text-muted transition-colors hover:text-claydeep">
+                <button onClick={l.action} className="py-2 text-left text-muted transition-colors hover:text-claydeep">
                   {l.label}
                 </button>
               </li>
