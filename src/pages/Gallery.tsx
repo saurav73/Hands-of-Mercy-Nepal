@@ -151,6 +151,9 @@ export default function Gallery() {
     };
   }, []);
 
+  // Stable identity: an inline onClose would re-run the lightbox effect
+  // on every photo change and yank focus back to the close button.
+  const close = useCallback(() => setActive(null), []);
   const prev = useCallback(
     () => setActive((i) => (i === null ? i : (i - 1 + shots.length) % shots.length)),
     [],
@@ -231,7 +234,7 @@ export default function Gallery() {
       </section>
 
       {active !== null && (
-        <Lightbox index={active} onClose={() => setActive(null)} onPrev={prev} onNext={next} />
+        <Lightbox index={active} onClose={close} onPrev={prev} onNext={next} />
       )}
     </div>
   );
