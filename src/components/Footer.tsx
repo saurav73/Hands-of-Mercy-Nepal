@@ -58,9 +58,9 @@ export default function Footer() {
             <li>
               <a
                 href="mailto:info@handsofmercynepal.org.np"
-                className="flex items-start gap-2 transition-colors hover:text-claydeep"
+                className="flex min-h-[44px] items-center gap-2 transition-colors hover:text-claydeep"
               >
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-clay" strokeWidth={1.75} />
+                <Mail className="h-4 w-4 shrink-0 text-clay" strokeWidth={1.75} />
                 info@handsofmercynepal.org.np
               </a>
             </li>
