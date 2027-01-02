@@ -4,7 +4,8 @@ export type Route = 'home' | 'gallery';
 
 /** Hash routes: '#/' (or anything else) -> home, '#/gallery' -> gallery. */
 export function parseRoute(hash: string): Route {
-  return hash.startsWith('#/gallery') ? 'gallery' : 'home';
+  // Exact match only: '#/galleryfoo' is not the gallery page.
+  return hash === '#/gallery' || hash === '#/gallery/' ? 'gallery' : 'home';
 }
 
 export function useRoute(): Route {
