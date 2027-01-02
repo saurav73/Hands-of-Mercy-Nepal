@@ -206,7 +206,11 @@ export default function Gallery() {
                 <img
                   src={s.src}
                   alt={`Photo: ${s.title}. ${s.caption}`}
-                  loading="lazy"
+                  // The big first photo is the page's main visual, so it
+                  // should not wait behind lazy loading like the rest.
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  fetchPriority={i === 0 ? 'high' : 'auto'}
+                  decoding="async"
                   className={`w-full object-cover transition-transform duration-500 group-hover:scale-[1.04] ${
                     s.span ? 'aspect-square lg:aspect-auto lg:h-full lg:min-h-[420px]' : 'aspect-square'
                   }`}
